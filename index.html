@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juegos de Navidad · Salesianas Nervión</title>
+<meta name="description" content="Juegos y dinámicas de Navidad para las clases, por etapas: Infantil, Primaria, ESO, Ciclos Formativos y Bachillerato. Escuelas Salesianas María Auxiliadora · Nervión.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3b2e">
+<meta property="og:title" content="Juegos de Navidad · Salesianas Nervión">
+<meta property="og:description" content="Juegos y dinámicas para las clases el día de la fiesta de la Inmaculada.">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <canvas id="nieve" aria-hidden="true"></canvas>
+  <div class="contenedor">
+    <div class="logo-barra">
+      <a class="logo-caja" href="#" aria-label="Inicio"><img src="img/logo-blanco.png" alt="Escuelas Salesianas María Auxiliadora · Nervión · Sevilla" width="1200" height="375"></a>
+      <nav class="menu-sup" aria-label="Secciones">
+        <a href="#juegos">Juegos</a>
+        <a href="#musica">Villancicos</a>
+        <a href="#herramientas">Herramientas</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <div>
+        <span class="fecha">Navidad 2026 · Día 4 de diciembre</span>
+        <h1>Juegos de <span>Navidad</span></h1>
+        <p>Ideas para pasarlo bien en clase y preparar la Navidad juntos. Elige tu etapa, abre un juego y tendrás todo lo necesario: pasos, material y herramientas para el proyector.</p>
+      </div>
+      <div class="adornos-hero" aria-hidden="true">
+        <svg class="bola b1" viewBox="0 0 200 330"><path d="M100 0v110" stroke="#e9b44c" stroke-width="3"/><rect x="86" y="106" width="28" height="18" rx="4" fill="#e9b44c"/><circle cx="100" cy="202" r="80" fill="#b8282f"/><path d="M28 170c40 18 104 18 144 0" stroke="#e9b44c" stroke-width="10" fill="none"/><path d="M22 220c44 22 112 22 156 0" stroke="#fdf7ec" stroke-width="8" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/><path d="M100 174l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f7dc9b"/><ellipse cx="70" cy="160" rx="16" ry="26" fill="#fff" opacity=".18" transform="rotate(30 70 160)"/></svg>
+        <svg class="bola b2" viewBox="0 0 200 330"><path d="M100 0v40" stroke="#e9b44c" stroke-width="3"/><rect x="86" y="36" width="28" height="18" rx="4" fill="#e9b44c"/><circle cx="100" cy="132" r="80" fill="#e9b44c"/><path d="M24 120h152M24 150h152" stroke="#b8282f" stroke-width="9"/><g fill="#fdf7ec"><circle cx="50" cy="135" r="5"/><circle cx="80" cy="135" r="5"/><circle cx="110" cy="135" r="5"/><circle cx="140" cy="135" r="5"/></g><ellipse cx="70" cy="90" rx="14" ry="24" fill="#fff" opacity=".25" transform="rotate(30 70 90)"/></svg>
+        <svg class="bola b3" viewBox="0 0 200 330"><path d="M100 0v190" stroke="#e9b44c" stroke-width="3"/><path d="M100 186l20 44 48 6-36 32 10 48-42-24-42 24 10-48-36-32 48-6z" fill="#f7dc9b" stroke="#e9b44c" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <svg class="luces" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 75 46 150 8 T 300 8 T 450 8 T 600 8 T 750 8 T 900 8 T 1050 8 T 1200 8" fill="none" stroke="#0a241c" stroke-width="3"/></svg>
+  <div class="bombillas" aria-hidden="true"></div>
+  <svg class="colinas" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#1f6b52" opacity=".55"><path d="M120 70l26-60 26 60z"/><path d="M150 76l20-46 20 46z"/><path d="M1240 64l30-62 30 62z"/><path d="M1280 74l22-48 22 48z"/><path d="M1320 80l16-34 16 34z"/></g>
+    <path d="M0 80 C 240 40 480 110 720 78 S 1200 40 1440 76 V120 H0z" fill="#fdf7ec"/>
+  </svg>
+</header>
+
+<main>
+  <section class="etapas contenedor" aria-label="Etapas">
+    <div class="etapas-lista" role="tablist" id="etapas"></div>
+  </section>
+
+  <section class="seccion contenedor" id="juegos" aria-live="polite">
+    <h2 id="titulo-etapa">Juegos</h2>
+    <p class="intro" id="intro-etapa"></p>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo de juego"></div>
+    <div class="rejilla" id="rejilla"></div>
+  </section>
+
+  <section class="seccion contenedor" id="musica">
+    <div class="musica">
+      <div>
+        <h2>Villancicos</h2>
+        <p class="intro">Música para ambientar la clase, cantar o bailar. Elige una lista y dale al play.</p>
+        <div class="listas" id="listas"></div>
+        <p class="aviso-musica">Si el ordenador tiene la sesión de Spotify abierta en el navegador, las canciones suenan enteras. Si no, Spotify solo pone un trocito de cada una: pulsa el logo de Spotify del reproductor para abrir la lista completa.</p>
+      </div>
+      <div class="reproductor" id="reproductor"></div>
+    </div>
+  </section>
+
+  <section class="seccion contenedor" id="herramientas">
+    <h2>Herramientas para el proyector</h2>
+    <p class="intro">Funcionan en cualquier ordenador con proyector, sin instalar nada. Ábrelas en pantalla completa (tecla F11).</p>
+    <div class="herr" id="herr"></div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <img src="img/logo-blanco.png" alt="Escuelas Salesianas María Auxiliadora · Nervión · Sevilla" width="1200" height="375">
+    <p>Curso 2026-2027 · Juegos recogidos de las propuestas del profesorado y completados para todas las etapas.</p>
+  </div>
+</footer>
+
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo"></dialog>
+
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

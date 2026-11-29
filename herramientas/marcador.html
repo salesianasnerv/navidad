@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>Marcador y cronómetro · Juegos de Navidad</title>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.equipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.eq{background:var(--papel);color:var(--tinta);border-radius:24px;padding:14px 16px 18px;text-align:center;border-top:10px solid var(--c);box-shadow:0 14px 30px rgba(0,0,0,.3);position:relative}
+.eq.lider::after{content:"👑";position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:2rem}
+.eq input{width:100%;border:0;background:transparent;text-align:center;font-family:var(--f-titulo);font-weight:700;font-size:1.35rem;color:var(--tinta);border-bottom:2px dashed #e6d6b8;padding:4px}
+.eq .pts{font-family:var(--f-titulo);font-weight:700;font-size:clamp(4rem,9vw,7rem);line-height:1;margin:8px 0;color:var(--c)}
+.eq .pts.salta{animation:salta .4s}
+@keyframes salta{50%{transform:scale(1.18)}}
+.eq .bs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.eq .bs button{border:0;border-radius:12px;padding:8px 12px;font-weight:800;font-size:1.05rem;background:#f1e5cd;color:var(--tinta)}
+.eq .bs button.mas{background:var(--c);color:#fff}
+.reloj{position:sticky;top:12px}
+.reloj .t{font-family:var(--f-titulo);font-weight:700;font-size:clamp(4rem,10vw,6.5rem);text-align:center;line-height:1;margin:6px 0 12px;font-variant-numeric:tabular-nums;color:var(--abeto)}
+.reloj .t.fin{color:var(--rojo);animation:latido .6s infinite}
+@keyframes latido{50%{transform:scale(1.06)}}
+.barra-t{height:10px;border-radius:99px;background:#eadcc0;overflow:hidden;margin-bottom:14px}
+.barra-t i{display:block;height:100%;background:linear-gradient(90deg,var(--rojo),var(--oro));width:100%}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.presets button{border:2px solid #e6d6b8;background:#fff;border-radius:12px;padding:6px 0;font-weight:800;color:var(--tinta)}
+.presets button.on{background:var(--abeto);border-color:var(--abeto);color:#fff}
+.ajustes{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ajustes label{font-weight:800}
+.ajustes select{padding:8px 10px;border-radius:12px;border:0;font-weight:800}
+</style>
+</head>
+<body data-titulo="Marcador y cronómetro">
+<main>
+  <section>
+    <div class="equipos" id="equipos"></div>
+    <div class="ajustes no-imprimir">
+      <label for="n">Equipos:</label>
+      <select id="n"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      <button class="boton claro" type="button" id="cero">Poner a cero</button>
+    </div>
+  </section>
+  <aside class="panel reloj" aria-label="Cronómetro">
+    <div class="t" id="t" aria-live="off">01:00</div>
+    <div class="barra-t"><i id="bt"></i></div>
+    <div class="presets" id="presets"></div>
+    <div class="fila" style="justify-content:center">
+      <button class="boton" type="button" id="go">▶ Empezar</button>
+      <button class="boton verde" type="button" id="rs">↺</button>
+    </div>
+  </aside>
+</main>
+<script src="comun.js"></script>
+<script>
+const COL = ["#b8282f", "#1f6b52", "#c48a12", "#2d5aa0", "#7b3fa0", "#c46b16"];
+const NOM = ["Turrones", "Polvorones", "Estrellas", "Renos", "Campanas", "Zambombas"];
+let st = leer("navidad-marcador", { n: 2, nombres: NOM.slice(), pts: [0, 0, 0, 0, 0, 0] });
+const q = new URLSearchParams(location.search).get("equipos");
+if (q) st.n = Math.min(6, Math.max(2, +q || 2));
+const cont = document.getElementById("equipos"), sel = document.getElementById("n");
+function pintar() {
+  sel.value = st.n;
+  const max = Math.max(...st.pts.slice(0, st.n));
+  cont.innerHTML = "";
+  for (let i = 0; i < st.n; i++) {
+    const d = document.createElement("div");
+    d.className = "eq" + (max > 0 && st.pts[i] === max ? " lider" : "");
+    d.style.setProperty("--c", COL[i]);
+    d.innerHTML = `<input aria-label="Nombre del equipo ${i + 1}" value="${st.nombres[i].replace(/"/g, "&quot;")}">
+      <div class="pts" id="p${i}">${st.pts[i]}</div>
+      <div class="bs"><button data-v="-1" aria-label="Restar 1">−1</button><button class="mas" data-v="1">+1</button><button class="mas" data-v="2">+2</button><button class="mas" data-v="5">+5</button><button class="mas" data-v="10">+10</button></div>`;
+    d.querySelector("input").addEventListener("input", e => { st.nombres[i] = e.target.value; guardar("navidad-marcador", st); });
+    d.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+      st.pts[i] = Math.max(0, st.pts[i] + +b.dataset.v); guardar("navidad-marcador", st); pintar();
+      if (+b.dataset.v > 0) campanita();
+      const p = document.getElementById("p" + i); p.classList.add("salta");
+    }));
+    cont.appendChild(d);
+  }
+}
+sel.addEventListener("change", () => { st.n = +sel.value; guardar("navidad-marcador", st); pintar(); });
+document.getElementById("cero").addEventListener("click", () => { st.pts = [0, 0, 0, 0, 0, 0]; guardar("navidad-marcador", st); pintar(); });
+pintar();
+
+/* Cronómetro */
+const PRE = [[10, "10 s"], [40, "40 s"], [60, "1 min"], [120, "2 min"], [180, "3 min"], [300, "5 min"], [480, "8 min"], [900, "15 min"]];
+let total = 60, resto = 60, corriendo = false, fin = 0, raf;
+const tEl = document.getElementById("t"), bt = document.getElementById("bt"), go = document.getElementById("go");
+const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.ceil(s % 60) === 60 ? 0 : Math.ceil(s) % 60).padStart(2, "0");
+function mostrar() {
+  const s = Math.max(0, Math.ceil(resto));
+  tEl.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  bt.style.width = (resto / total * 100) + "%";
+  tEl.classList.toggle("fin", resto <= 0);
+}
+document.getElementById("presets").innerHTML = PRE.map(([s, n]) => `<button type="button" data-s="${s}">${n}</button>`).join("");
+document.querySelectorAll("#presets button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#presets button").forEach(x => x.classList.toggle("on", x === b));
+  parar(); total = resto = +b.dataset.s; mostrar();
+}));
+document.querySelector('#presets [data-s="60"]').classList.add("on");
+function tic() {
+  resto = (fin - performance.now()) / 1000;
+  if (resto <= 0) { resto = 0; parar(); pitido(3); }
+  mostrar();
+  if (corriendo) raf = requestAnimationFrame(tic);
+}
+function parar() { corriendo = false; cancelAnimationFrame(raf); go.textContent = "▶ Empezar"; }
+go.addEventListener("click", () => {
+  if (corriendo) { parar(); return; }
+  if (resto <= 0) resto = total;
+  corriendo = true; fin = performance.now() + resto * 1000; go.textContent = "⏸ Pausa"; tic();
+});
+document.getElementById("rs").addEventListener("click", () => { parar(); resto = total; mostrar(); });
+document.addEventListener("keydown", e => { if (e.code === "Space" && e.target.tagName !== "INPUT") { e.preventDefault(); go.click(); } });
+mostrar();
+</script>
+</body>
+</html>

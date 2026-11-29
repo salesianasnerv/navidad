@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="imprimir.css">
+<title>Bingo humano navideño · Juegos de Navidad</title>
+<style>
+.hoja h2{font-family:var(--f-titulo);color:var(--abeto);font-size:24pt;margin:0;text-align:center}
+.hoja .sub{text-align:center;margin:1mm 0 5mm;font-size:10.5pt}
+.reglas{display:flex;justify-content:space-between;gap:4mm;font-size:9.5pt;margin-bottom:4mm;border:1.5px solid var(--oro);border-radius:10px;padding:2.5mm 4mm;background:#fffaf0}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.c{border:2px solid var(--abeto);border-radius:10px;height:50mm;padding:3mm;display:flex;flex-direction:column;justify-content:space-between;font-size:11pt;font-weight:700;line-height:1.25}
+.c em{font-size:20pt;font-style:normal;line-height:1}
+.c .f{border-top:1px dashed #888;font-size:8pt;font-weight:400;color:#555;padding-top:1.5mm}
+.c:nth-child(odd){background:#fdf7ec}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:4mm;font-size:10pt}
+.pie img{height:12mm;filter:invert(1) brightness(.25)}
+</style>
+</head>
+<body>
+<div class="mandos"><a href="../index.html#eso/bingo-humano">← Volver</a><h1>Bingo humano navideño</h1><button onclick="print()">🖨 Imprimir</button>
+<p>Un cartón por alumno. Cada vez que se imprime, el orden de las casillas cambia.</p></div>
+<section class="hoja">
+  <h2>🎄 Busca a alguien que…</h2>
+  <p class="sub">Nombre: ______________________________ Curso: __________</p>
+  <div class="reglas"><span>✍️ Consigue una firma en cada casilla.</span><span>🚫 No vale firmar tu propio cartón.</span><span>⭐ Cada persona solo firma UNA casilla de tu cartón.</span></div>
+  <div class="g" id="g"></div>
+  <div class="pie"><span>¡Línea! · ¡Bingo! · Escuelas Salesianas María Auxiliadora · Nervión</span><img src="../img/logo-blanco.png" alt="Salesianas Nervión"></div>
+</section>
+<script>
+const C = [
+  ["🎄", "Ha montado el belén o el árbol en casa este año"],
+  ["🥁", "Sabe tocar la zambomba o la pandereta"],
+  ["🎬", "Ha visto «Solo en casa» más de tres veces"],
+  ["🍬", "Prefiere el turrón blando al duro"],
+  ["🐑", "Alguna vez hizo de pastor o pastora en una función de Navidad"],
+  ["👑", "Nunca ha probado el roscón de Reyes"],
+  ["🎶", "Se sabe entera la letra de un villancico (¡que lo demuestre!)"],
+  ["❄️", "Ha visto nevar de verdad"],
+  ["🚗", "Viaja fuera de Sevilla estas Navidades"],
+  ["🧶", "Tiene un jersey navideño"],
+  ["✨", "Ha ido ya a ver el alumbrado de Navidad"],
+  ["🌍", "Sabe decir «Feliz Navidad» en tres idiomas"],
+  ["🤝", "Ha participado en una campaña solidaria"],
+  ["🎁", "Le encanta envolver regalos"],
+  ["🍇", "Se ha atragantado alguna vez con las uvas"],
+  ["💌", "Tiene una tradición familiar curiosa en Navidad (¡que te la cuente!)"]
+];
+const b = C.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+document.getElementById("g").innerHTML = b.map(([e, t]) => `<div class="c"><span><em>${e}</em><br>${t}</span><span class="f">Firma:</span></div>`).join("");
+</script>
+</body>
+</html>

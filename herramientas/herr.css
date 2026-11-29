@@ -1,0 +1,30 @@
+/* Estilo común de las herramientas para el proyector */
+:root{--abeto:#0f3b2e;--abeto-2:#165440;--rojo:#b8282f;--rojo-2:#d6434a;--oro:#e9b44c;--oro-claro:#f7dc9b;--papel:#fdf7ec;--tinta:#1f2a24;--suave:#5a645e;
+  --f-titulo:"Grandstander","Nunito",system-ui,sans-serif;--f-texto:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--f-texto);color:var(--papel);background:radial-gradient(ellipse at 50% -20%,#1f6b52 0%,var(--abeto) 55%,#0a281f 100%) fixed;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.barra{display:flex;align-items:center;gap:14px;padding:12px max(16px,env(safe-area-inset-left));flex-wrap:wrap}
+.barra a.volver{color:var(--papel);text-decoration:none;font-family:var(--f-titulo);font-weight:700;background:rgba(255,255,255,.1);padding:8px 16px;border-radius:999px}
+.barra a.volver:hover{background:rgba(255,255,255,.2)}
+.barra h1{font-family:var(--f-titulo);margin:0;font-size:clamp(1.3rem,3vw,2rem);flex:1;min-width:200px}
+.barra .logo img{height:40px;display:block;opacity:.95}
+.barra .pant{border:0;background:rgba(255,255,255,.1);color:var(--papel);border-radius:999px;padding:8px 14px;font-weight:800}
+main{flex:1;width:100%;max-width:1300px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left)) 30px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-titulo);font-weight:700;font-size:1.15rem;padding:12px 22px;border-radius:999px;border:0;background:var(--rojo);color:#fff;box-shadow:0 5px 0 #861b21;text-decoration:none}
+.boton:hover{background:var(--rojo-2)}
+.boton:active{transform:translateY(3px);box-shadow:0 2px 0 #861b21}
+.boton.oro{background:var(--oro);color:var(--abeto);box-shadow:0 5px 0 #a3791c}
+.boton.verde{background:#2f8a6b;box-shadow:0 5px 0 #165440}
+.boton.claro{background:rgba(255,255,255,.12);box-shadow:none}
+.boton[disabled]{opacity:.45;cursor:default}
+.panel{background:var(--papel);color:var(--tinta);border-radius:24px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.centro{text-align:center}
+.nota{color:#cfe2d8;font-size:.95rem}
+.luces{height:14px;background:radial-gradient(circle,#ff5a5f 4px,transparent 5px) 0 50%/48px 14px repeat-x,radial-gradient(circle,#ffd166 4px,transparent 5px) 16px 50%/48px 14px repeat-x,radial-gradient(circle,#06d6a0 4px,transparent 5px) 32px 50%/48px 14px repeat-x;opacity:.9}
+@media print{body{background:#fff;color:#000}.barra,.no-imprimir,.luces{display:none!important}}
+main>*{min-width:0}

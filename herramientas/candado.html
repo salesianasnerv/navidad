@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>Candado del escape room · Juegos de Navidad</title>
+<style>
+main{display:grid;gap:20px;justify-items:center;text-align:center}
+.pasos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.paso{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:1.5rem;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25);color:var(--papel)}
+.paso.hecho{background:var(--oro);color:var(--abeto);border-color:var(--oro)}
+.paso.actual{border-color:var(--oro);box-shadow:0 0 0 6px rgba(233,180,76,.25)}
+.caja{width:min(100%,720px)}
+.caja h2{font-family:var(--f-titulo);font-size:clamp(1.6rem,4vw,2.4rem);margin:4px 0 6px;color:var(--abeto)}
+.caja p{font-size:1.15rem;margin:0 0 14px;color:var(--suave)}
+.candado{font-size:5rem;line-height:1;margin-bottom:6px;transition:.4s}
+.candado.abre{animation:abre .8s}
+@keyframes abre{30%{transform:rotate(-14deg) scale(1.1)}60%{transform:rotate(10deg) scale(1.1)}}
+.candado.error{animation:no .5s}
+@keyframes no{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+input.clave{font-family:var(--f-titulo);font-size:2rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;width:min(100%,320px);padding:10px 14px;border-radius:18px;border:4px solid var(--abeto);color:var(--abeto)}
+.msg{min-height:1.6em;font-weight:800;font-size:1.2rem;margin-top:12px}
+.msg.ok{color:#1f6b52}.msg.ko{color:var(--rojo)}
+.mision{max-width:820px;font-size:1.2rem;line-height:1.6;color:#e5efe9}
+.obras{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.obras a{color:var(--oro-claro);font-weight:800;background:rgba(255,255,255,.08);padding:7px 14px;border-radius:999px;text-decoration:none}
+.pista{background:none;border:0;color:var(--rojo);text-decoration:underline;font-weight:800}
+</style>
+</head>
+<body data-titulo="Escape room: el misterio de la Inmaculada">
+<main>
+  <p class="mision" id="mision"></p>
+  <div class="pasos" id="pasos" aria-label="Pruebas"></div>
+  <div class="panel caja" aria-live="polite">
+    <div class="candado" id="cand">🔒</div>
+    <h2 id="tit"></h2>
+    <p id="sub"></p>
+    <form id="f"><input class="clave" id="clave" autocomplete="off" aria-label="Clave" placeholder="CLAVE"><button class="boton" type="submit">Abrir</button></form>
+    <div class="msg" id="msg"></div>
+    <button class="pista no-imprimir" type="button" id="pista">Necesitamos una pista</button>
+  </div>
+  <div class="obras" id="obras"></div>
+  <button class="boton claro" type="button" id="reini">↺ Empezar de nuevo</button>
+</main>
+<script src="../js/escape.js"></script>
+<script src="comun.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const P = ESCAPE.pruebas;
+let paso = leer("navidad-escape", 0);
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+$("mision").textContent = ESCAPE.mision;
+$("obras").innerHTML = "<span style='width:100%;font-weight:800'>Obras para proyectar:</span>" + ESCAPE.obras.map(o => `<a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(o.q)}" target="_blank" rel="noopener">🖼 ${o.t}</a>`).join("");
+function pintar() {
+  $("pasos").innerHTML = P.map((_, i) => `<div class="paso ${i < paso ? "hecho" : i === paso ? "actual" : ""}">${i < paso ? "✓" : i + 1}</div>`).join("");
+  $("msg").textContent = ""; $("msg").className = "msg"; $("clave").value = "";
+  if (paso >= P.length) {
+    $("cand").textContent = "📜"; $("tit").textContent = "¡Documento recuperado!";
+    $("sub").textContent = ESCAPE.final + " Para terminar: " + ESCAPE.cierre;
+    $("f").style.display = "none"; $("pista").style.display = "none"; return;
+  }
+  $("f").style.display = ""; $("pista").style.display = "";
+  $("cand").textContent = "🔒";
+  $("tit").textContent = `Sobre ${paso + 1}: ${P[paso].titulo}`;
+  $("sub").textContent = "Escribid la clave que habéis conseguido en este sobre.";
+}
+$("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const c = $("cand");
+  if (norm($("clave").value) === norm(P[paso].clave)) {
+    c.textContent = "🔓"; c.classList.remove("abre"); void c.offsetWidth; c.classList.add("abre"); campanita();
+    const sig = paso + 1;
+    $("msg").className = "msg ok";
+    $("msg").textContent = sig < P.length ? `¡Correcto! Recoged el sobre ${sig + 1}.` : "¡Correcto! Habéis abierto el último candado.";
+    setTimeout(() => { paso = sig; guardar("navidad-escape", paso); pintar(); if (paso < P.length) { $("msg").className = "msg ok"; $("msg").textContent = `Sobre ${paso} superado. ¡A por el siguiente!`; } }, 2200);
+  } else {
+    c.classList.remove("error"); void c.offsetWidth; c.classList.add("error");
+    $("msg").className = "msg ko"; $("msg").textContent = "Esa no es la clave. ¡Revisad las respuestas!"; pitido(1);
+  }
+});
+$("pista").addEventListener("click", () => { $("msg").className = "msg"; $("msg").textContent = "Pista: " + P[paso].pista; });
+$("reini").addEventListener("click", () => { paso = 0; guardar("navidad-escape", 0); pintar(); });
+pintar();
+</script>
+</body>
+</html>

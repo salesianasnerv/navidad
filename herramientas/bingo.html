@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>Bingo de Navidad · Juegos de Navidad</title>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.bola{display:grid;place-items:center;text-align:center;aspect-ratio:1;width:min(100%,460px,62vh);margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,var(--papel) 45%,#e8d6b4 100%);color:var(--tinta);box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 -14px 30px rgba(0,0,0,.08);border:12px solid var(--rojo)}
+.bola .em{font-size:clamp(6rem,16vw,11rem);line-height:1}
+.bola .pal{font-family:var(--f-titulo);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--abeto);margin-top:6px}
+.bola.nueva{animation:rueda .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes rueda{from{transform:scale(.4) rotate(-200deg);opacity:0}}
+.bola.solo-palabra .em{display:none}
+.mandos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.cuenta{text-align:center;margin-top:10px;font-weight:800;color:var(--oro-claro)}
+.tablero{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.tablero div{background:rgba(255,255,255,.08);border-radius:14px;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:4px;opacity:.35;transition:.3s}
+.tablero div span{font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1}
+.tablero div small{font-size:.72rem;font-weight:800;display:block}
+.tablero div.sale{opacity:1;background:var(--papel);color:var(--tinta);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.tablero div.ultima{outline:4px solid var(--oro)}
+.imprimir{margin-top:18px}
+.imprimir .fila label{font-weight:800}
+.imprimir select{padding:6px 10px;border-radius:10px;border:0;font-weight:800}
+label.ch{display:flex;gap:8px;align-items:center;font-weight:800}
+/* Cartones */
+.cartones{display:none}
+@media print{
+  main{display:none}
+  .cartones{display:block;color:#000}
+  .hoja{height:27.6cm;display:grid;grid-template-rows:1fr 1fr;gap:.6cm;break-after:page}
+  .carton{border:3px solid #b8282f;border-radius:16px;padding:.35cm .5cm;display:flex;flex-direction:column}
+  .carton h2{margin:0 0 .2cm;font-family:var(--f-titulo);font-size:18pt;display:flex;justify-content:space-between;align-items:center;color:#0f3b2e}
+  .carton h2 small{font-family:var(--f-texto);font-size:10pt;font-weight:400;color:#444}
+  .carton .g{flex:1;display:grid;gap:4px}
+  .carton .g div{border:1.5px solid #0f3b2e;border-radius:8px;display:grid;place-items:center;text-align:center}
+  .carton .g span{font-size:36pt;line-height:1}
+  .carton .g.t3 span{font-size:52pt}
+  .carton .g small{display:block;font-size:10pt;font-weight:700}
+  @page{size:A4;margin:1cm}
+}
+</style>
+</head>
+<body data-titulo="Bingo de Navidad">
+<main>
+  <section>
+    <div class="bola" id="bola" aria-live="polite"><div><div class="em" id="em">🎄</div><div class="pal" id="pal">¡A jugar!</div></div></div>
+    <div class="mandos">
+      <button class="boton oro" type="button" id="sacar">🎲 Sacar</button>
+      <button class="boton claro" type="button" id="nueva">↺ Nueva partida</button>
+    </div>
+    <p class="cuenta" id="cuenta">Han salido 0 de 30</p>
+    <div class="fila" style="justify-content:center"><label class="ch"><input type="checkbox" id="solo"> Solo la palabra (5.º y 6.º)</label></div>
+  </section>
+  <section>
+    <div class="tablero" id="tablero" aria-label="Dibujos que han salido"></div>
+    <div class="panel imprimir">
+      <b>Imprimir cartones</b> <span style="color:var(--suave)">(cada cartón sale distinto, 2 por folio)</span>
+      <div class="fila" style="margin-top:10px">
+        <label>Tamaño <select id="tam"><option value="3">9 dibujos (Infantil)</option><option value="4" selected>16 dibujos (Primaria)</option></select></label>
+        <label>Cartones <select id="cuantos"><option>10</option><option>20</option><option selected>26</option><option>30</option></select></label>
+        <button class="boton" type="button" id="imp">🖨 Imprimir</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="cartones" id="cartones"></div>
+<script src="comun.js"></script>
+<script>
+const DIB = [["🎄", "Árbol"], ["⭐", "Estrella"], ["🔔", "Campana"], ["🎁", "Regalo"], ["⛄", "Muñeco de nieve"], ["🦌", "Reno"], ["🕯️", "Vela"], ["🐑", "Oveja"], ["👼", "Ángel"], ["🐫", "Camello"], ["👑", "Corona"], ["🧦", "Calcetín"], ["🍪", "Galleta"], ["🧣", "Bufanda"], ["🧤", "Guantes"], ["❄️", "Copo de nieve"], ["🎅", "Papá Noel"], ["🛷", "Trineo"], ["🍊", "Naranja"], ["🌰", "Castaña"], ["🥁", "Tambor"], ["🎺", "Trompeta"], ["🍇", "Uvas"], ["🎀", "Lazo"], ["🍬", "Caramelo"], ["✉️", "Carta"], ["🌙", "Luna"], ["🐂", "Buey"], ["🧸", "Osito"], ["🏠", "Casa"]];
+const $ = id => document.getElementById(id);
+let bolsa, salidas;
+$("tablero").innerHTML = DIB.map(([e, n], i) => `<div id="d${i}"><span>${e}<small>${n}</small></span></div>`).join("");
+function nueva() {
+  bolsa = barajar(DIB.map((_, i) => i)); salidas = [];
+  document.querySelectorAll("#tablero div").forEach(d => d.classList.remove("sale", "ultima"));
+  $("em").textContent = "🎄"; $("pal").textContent = "¡A jugar!"; $("cuenta").textContent = "Han salido 0 de " + DIB.length; $("sacar").disabled = false;
+}
+$("sacar").addEventListener("click", () => {
+  if (!bolsa.length) return;
+  const i = bolsa.shift(); salidas.push(i);
+  const b = $("bola"); b.classList.remove("nueva"); void b.offsetWidth; b.classList.add("nueva");
+  $("em").textContent = DIB[i][0]; $("pal").textContent = DIB[i][1];
+  document.querySelectorAll("#tablero .ultima").forEach(d => d.classList.remove("ultima"));
+  $("d" + i).classList.add("sale", "ultima");
+  $("cuenta").textContent = `Han salido ${salidas.length} de ${DIB.length}`;
+  if (!bolsa.length) $("sacar").disabled = true;
+  campanita();
+});
+$("nueva").addEventListener("click", nueva);
+$("solo").addEventListener("change", e => $("bola").classList.toggle("solo-palabra", e.target.checked));
+document.addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); $("sacar").click(); } });
+$("imp").addEventListener("click", () => {
+  const t = +$("tam").value, n = +$("cuantos").value;
+  let h = "";
+  for (let k = 0; k < n; k += 2) {
+    h += '<div class="hoja">';
+    for (let j = k; j < Math.min(n, k + 2); j++) {
+      const sel = barajar(DIB).slice(0, t * t);
+      h += `<div class="carton"><h2>🎄 Bingo de Navidad <small>Nombre: ______________________ · Cartón ${j + 1}</small></h2>
+        <div class="g t${t}" style="grid-template-columns:repeat(${t},1fr)">${sel.map(([e, nn]) => `<div><span>${e}<small>${nn}</small></span></div>`).join("")}</div></div>`;
+    }
+    h += "</div>";
+  }
+  $("cartones").innerHTML = h;
+  setTimeout(() => print(), 100);
+});
+nueva();
+</script>
+</body>
+</html>

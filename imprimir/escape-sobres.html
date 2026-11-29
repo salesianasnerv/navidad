@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="imprimir.css">
+<title>Sobres del escape room · Juegos de Navidad</title>
+<style>
+.hoja{display:flex;flex-direction:column}
+.cab{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--rojo);padding-bottom:3mm;margin-bottom:5mm}
+.cab .n{font-family:var(--f-titulo);font-size:12pt;background:var(--abeto);color:#fff;padding:2mm 5mm;border-radius:999px}
+.cab img{height:11mm;filter:invert(1) brightness(.25)}
+h2{font-family:var(--f-titulo);color:var(--abeto);font-size:22pt;margin:0 0 3mm;line-height:1.1}
+.intro{font-size:11.5pt;margin:0 0 5mm}
+.mision{border:2px dashed var(--oro);background:#fffaf0;border-radius:12px;padding:4mm 6mm;font-size:12pt;margin-bottom:6mm}
+.mision b{font-family:var(--f-titulo);color:var(--rojo);display:block;font-size:14pt;margin-bottom:1mm}
+.obra{font-size:10.5pt;background:#eef5f1;border-radius:8px;padding:2.5mm 4mm;margin-bottom:5mm}
+ol.q{padding-left:6mm;margin:0;display:grid;gap:4.5mm}
+ol.q li{font-size:12pt;font-weight:700}
+ol.q ul{list-style:none;padding:0;margin:1.5mm 0 0;display:grid;gap:1mm}
+ol.q ul li{font-weight:400;font-size:11.5pt;display:flex;gap:3mm}
+ol.q ul li b{flex:none;width:7mm;height:7mm;border:1.5px solid var(--abeto);border-radius:50%;display:grid;place-items:center;font-family:var(--f-titulo);font-size:11pt}
+.casillas{margin-top:auto;padding-top:6mm;display:flex;align-items:center;gap:3mm;font-family:var(--f-titulo);font-size:13pt;color:var(--abeto)}
+.casillas span{width:13mm;height:13mm;border:2.5px solid var(--abeto);border-radius:6px}
+.tiras{display:grid;gap:3mm}
+.tiras div{border:1.5px dashed #777;border-radius:6px;padding:3mm 4mm;font-size:11.5pt;display:flex;gap:4mm;align-items:center}
+.tiras div b{flex:none;width:9mm;height:9mm;border:1.5px solid var(--abeto);border-radius:50%;display:grid;place-items:center;font-family:var(--f-titulo);font-size:13pt}
+.tijera{font-size:9.5pt;color:#666;margin-bottom:2mm}
+.sol table{width:100%;border-collapse:collapse;font-size:11pt}
+.sol td,.sol th{border:1px solid #bbb;padding:2mm 3mm;text-align:left;vertical-align:top}
+.sol th{background:#eef5f1}
+</style>
+</head>
+<body>
+<div class="mandos"><a href="../index.html#eso/escape">← Volver</a><h1>Escape room: sobres para imprimir</h1><button onclick="print()">🖨 Imprimir</button>
+<p>Una hoja por sobre. Imprime un juego por equipo (en el cuadro de impresión, pon tantas copias como equipos). La última hoja es para el profesor, con las soluciones: no la metas en ningún sobre.</p></div>
+<div id="hojas"></div>
+<script src="../js/escape.js"></script>
+<script>
+const P = ESCAPE.pruebas;
+const cab = n => `<div class="cab"><span class="n">${n}</span><img src="../img/logo-blanco.png" alt="Salesianas Nervión"></div>`;
+let h = "";
+P.forEach((p, i) => {
+  h += `<section class="hoja">${cab("Sobre " + (i + 1) + " de " + P.length)}`;
+  if (i === 0) h += `<div class="mision"><b>📜 Vuestra misión</b>${ESCAPE.mision}</div>`;
+  h += `<h2>${p.titulo}</h2><p class="intro">${p.intro}</p>`;
+  if (p.obra != null) h += `<div class="obra">🖼 Obra: <b>${ESCAPE.obras[p.obra].t}</b> (en el proyector)</div>`;
+  if (p.preguntas) {
+    h += `<ol class="q">${p.preguntas.map(([q, ops]) => `<li>${q}<ul>${ops.map(([l, t]) => `<li><b>${l}</b><span>${t}</span></li>`).join("")}</ul></li>`).join("")}</ol>`;
+  } else {
+    h += `<p class="tijera">✂ Recortad las tiras y ordenadlas de la más antigua a la más reciente.</p><div class="tiras">${p.ordenar.map(([l, t]) => `<div><b>${l}</b><span>${t}</span></div>`).join("")}</div>`;
+  }
+  h += `<div class="casillas">🔒 Clave:${"<span></span>".repeat(p.clave.length)}</div></section>`;
+});
+h += `<section class="hoja sol">${cab("Solo para el profesor")}<h2>Soluciones</h2><table><tr><th>Sobre</th><th>Clave</th><th>Explicación</th></tr>`;
+P.forEach((p, i) => {
+  const exp = p.preguntas ? p.preguntas.map(([q, ops], k) => { const ok = ops.find(o => o[0] === p.clave[k]); return `${k + 1}. ${ok ? ok[1] : ""}`; }).join("<br>") :
+    "1615 coplas · 1617 Pablo V · h. 1618 Velázquez · 1649 Pacheco · h. 1678 Murillo · 1760 patrona de España · 1854 dogma";
+  h += `<tr><td>${i + 1}. ${p.titulo}</td><td><b>${p.clave}</b></td><td>${exp}</td></tr>`;
+});
+h += `</table><p style="margin-top:6mm"><b>Al terminar:</b> ${ESCAPE.final}</p><p><b>Pregunta de cierre:</b> ${ESCAPE.cierre}</p>
+<p style="font-size:10pt;color:#555">Para proyectar las obras, abre el candado (herramientas/candado.html): abajo tiene enlaces para buscar cada imagen.</p></section>`;
+document.getElementById("hojas").innerHTML = h;
+</script>
+</body>
+</html>
