@@ -104,8 +104,10 @@
 
   /* ---------- Música ---------- */
   const listas = $("#listas"), repro = $("#reproductor");
+  let listaActual = 0;
   function ponerLista(i) {
-    const m = MUSICA[i];
+    const m = MUSICA[i]; listaActual = i;
+    $("#sp-abrir").href = "https://open.spotify.com/playlist/" + encodeURIComponent(m.id);
     listas.querySelectorAll(".lista-btn").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
     repro.innerHTML = `<iframe title="Reproductor de Spotify: ${esc(m.titulo)}" src="https://open.spotify.com/embed/playlist/${encodeURIComponent(m.id)}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
   }
@@ -118,6 +120,7 @@
     listas.appendChild(b);
   });
   ponerLista(0);
+  $("#sp-recargar").addEventListener("click", () => ponerLista(listaActual));
 
   /* ---------- Arranque con enlace directo (#eso/furor) ---------- */
   const [hE, hJ] = location.hash.slice(1).split("/");

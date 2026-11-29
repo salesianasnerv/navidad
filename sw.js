@@ -1,7 +1,7 @@
 /* Service worker de Juegos de Navidad.
    Sube el número de VERSION cada vez que cambies la web, para que los móviles y ordenadores descarguen lo nuevo.
    Guarda toda la web para que funcione sin conexión (útil en clase si falla la wifi). */
-const VERSION = 'navidad-v2';
+const VERSION = 'navidad-v3';
 const BASICO = [
   './',
   'css/estilo.css',

@@ -85,7 +85,12 @@
         <h2>Villancicos</h2>
         <p class="intro">Música para ambientar la clase, cantar o bailar. Elige una lista y dale al play.</p>
         <div class="listas" id="listas"></div>
-        <p class="aviso-musica">Si el ordenador tiene la sesión de Spotify abierta en el navegador, las canciones suenan enteras. Si no, Spotify solo pone un trocito de cada una: pulsa el logo de Spotify del reproductor para abrir la lista completa.</p>
+        <div class="spotify-sesion">
+          <a class="boton spotify" href="https://accounts.spotify.com/es-ES/login" target="_blank" rel="noopener" id="sp-login">🎧 Iniciar sesión en Spotify</a>
+          <button class="boton sec" type="button" id="sp-recargar">↻ Ya he iniciado sesión</button>
+          <a class="boton sec" href="#" target="_blank" rel="noopener" id="sp-abrir">Abrir en Spotify ↗</a>
+        </div>
+        <p class="aviso-musica">Sin iniciar sesión, Spotify solo pone un trocito de cada canción. Inicia sesión en la pestaña que se abre, vuelve aquí y pulsa «Ya he iniciado sesión»: las canciones sonarán enteras.</p>
       </div>
       <div class="reproductor" id="reproductor"></div>
     </div>
