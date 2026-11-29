@@ -89,7 +89,7 @@ button{font:inherit;cursor:pointer}
 .filtro{border:2px solid var(--borde);background:var(--blanco);color:var(--tinta);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.92rem}
 .filtro[aria-pressed="true"]{background:var(--abeto);border-color:var(--abeto);color:var(--blanco)}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.tarjeta{display:flex;flex-direction:column;text-align:left;border:0;background:var(--blanco);border-radius:var(--radio);padding:0;box-shadow:var(--sombra);overflow:hidden;color:var(--tinta);transition:transform .15s,box-shadow .15s}
+.tarjeta{text-decoration:none;display:flex;flex-direction:column;text-align:left;border:0;background:var(--blanco);border-radius:var(--radio);padding:0;box-shadow:var(--sombra);overflow:hidden;color:var(--tinta);transition:transform .15s,box-shadow .15s}
 .tarjeta:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,59,46,.18)}
 .tarjeta .franja{height:10px;background:repeating-linear-gradient(135deg,var(--c1) 0 14px,var(--c2) 14px 28px)}
 .tarjeta .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}

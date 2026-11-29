@@ -1,0 +1,35 @@
+/* Página propia de cada juego: pensada para proyectar (letra grande, nada alrededor). */
+.j-cab{position:relative;color:var(--papel);background:radial-gradient(ellipse at 85% -20%,rgba(233,180,76,.25),transparent 55%),linear-gradient(160deg,var(--abeto),#0b2c22);padding-bottom:34px;border-bottom:8px solid transparent;border-image:repeating-linear-gradient(135deg,var(--c1) 0 18px,var(--c2) 18px 36px) 8}
+.luces-tira{height:16px;background:radial-gradient(circle,#ff5a5f 5px,transparent 6px) 0 50%/60px 16px repeat-x,radial-gradient(circle,#ffd166 5px,transparent 6px) 20px 50%/60px 16px repeat-x,radial-gradient(circle,#06d6a0 5px,transparent 6px) 40px 50%/60px 16px repeat-x}
+.j-barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:8px}
+.j-volver{color:var(--papel);text-decoration:none;font-family:var(--f-titulo);font-weight:700;background:rgba(255,255,255,.1);padding:9px 16px;border-radius:999px}
+.j-volver:hover{background:rgba(255,255,255,.2)}
+.j-logo{height:clamp(40px,5vw,58px);width:auto;opacity:.95}
+.j-titular{display:flex;gap:clamp(14px,3vw,28px);align-items:center;margin-top:18px}
+.j-ic{flex:none;width:clamp(70px,10vw,120px);aspect-ratio:1;border-radius:28px;display:grid;place-items:center;font-size:clamp(2.6rem,6vw,4.6rem);background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.15)}
+.j-titular h1{font-family:var(--f-titulo);font-size:clamp(2rem,5.4vw,4rem);line-height:1.05;margin:8px 0}
+.j-titular p{margin:0;font-size:clamp(1.1rem,2vw,1.45rem);color:#dbe9e1;max-width:46em}
+.j-chips{display:flex;flex-wrap:wrap;gap:6px}
+.j-chips .chip{background:rgba(255,255,255,.12);color:var(--papel);text-decoration:none;font-size:.85rem}
+.j-chips .chip.etapa.on{background:var(--oro);color:var(--abeto)}
+.j-chips .chip.tipo{background:var(--c1);color:#fff}
+.j-chips .chip.ipad{background:#e4f0fb;color:#2d5aa0}
+.j-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.j-acciones .boton{font-size:1.05rem}
+.j-acciones .boton.grande{font-size:clamp(1.15rem,2vw,1.45rem);padding:14px 26px;background:var(--oro);color:var(--abeto);box-shadow:0 5px 0 #a3791c}
+.j-acciones .boton.sec{background:rgba(255,255,255,.12);box-shadow:none}
+.j-cuerpo{padding-top:30px;font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.j-cuerpo h2{font-family:var(--f-titulo);color:var(--abeto);font-size:clamp(1.5rem,3vw,2.2rem);margin:34px 0 14px}
+.j-datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.j-datos .dato{background:var(--blanco);border-radius:18px;padding:14px 18px;border:1px solid var(--borde)}
+.j-datos .dato.ancho{grid-column:1/-1}
+.j-datos .dato b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--rojo);margin-bottom:2px}
+@media (max-width:640px){.j-datos{grid-template-columns:minmax(0,1fr)}}
+.nota-etapa{margin-top:14px;font-size:inherit}
+.j-pasos{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:p}
+.j-pasos li{counter-increment:p;display:flex;gap:16px;align-items:flex-start;background:var(--blanco);border-radius:20px;padding:16px 20px;box-shadow:var(--sombra)}
+.j-pasos li::before{content:counter(p);flex:none;width:2.1em;height:2.1em;border-radius:50%;display:grid;place-items:center;background:var(--c1);color:#fff;font-family:var(--f-titulo);font-weight:700}
+.j-pasos li span{padding-top:.25em}
+.j-ideas{padding-left:1.3em;margin:0}
+.j-ideas li{margin-bottom:10px}
+.autoria{margin-top:28px;color:var(--tinta-suave)}

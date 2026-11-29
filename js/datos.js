@@ -364,31 +364,28 @@ const JUEGOS = [
     tiempo: "85 a 90 min",
     grupos: "Dos grandes equipos (algunas pruebas por parejas o representantes)",
     material: "Ordenador, proyector, altavoces, villancicos y canciones, cronómetro y marcador. Los alumnos pueden traer gafas, gorros, panderetas, zambombas…",
-    resumen: "Concurso musical por equipos: memoria, creatividad, baile y mucho humor, en versión navideña. El profesor es el presentador.",
+    resumen: "Concurso musical por equipos en 8 fases: memoria, creatividad, baile y mucho humor, en versión navideña. El profesor es el presentador y la presentación va en pantalla.",
     pasos: [
-      "<b>1. ¡Que se oiga ese grito! (5 min · 5 puntos).</b> Cada equipo inventa un nombre y un grito de guerra en 2 minutos y lo presenta. Se valora originalidad, coordinación y entusiasmo.",
-      "<b>2. ¡Continúa la canción! (10 min · 10 puntos). Por parejas.</b> Suena una canción o un villancico y se corta de golpe. La pareja sigue cantando. 2 puntos si aciertan y 1 más si completan la frase siguiente. Si fallan, rebota al otro equipo.",
-      "<b>3. ¡Canta con una sola vocal! (8 min · 10 puntos). Grupos pequeños.</b> Cada equipo recibe una canción y una vocal. En 2 minutos la adaptan y la cantan solo con esa vocal. 5 puntos si el otro equipo la adivina y 5 para la mejor interpretación.",
-      "<b>4. ¡Dime una canción que…! (10 min · 10 puntos). Por parejas.</b> La ruleta lanza una palabra (NOCHE, ESTRELLA, PAZ, CORAZÓN…). En 10 segundos, la pareja canta un trozo de una canción que la contenga.",
-      "<b>5. ¡FUROR DANCE! (15 min · 20 puntos). Equipos completos.</b> La misma canción sorpresa para los dos equipos. 8 minutos para preparar una coreografía de 2 minutos: participan todos, al menos tres movimientos distintos, un cambio de formación y un momento coordinado. Puntos: originalidad 5, coordinación 5, aprovechar la música 4, participación 3, energía 3.",
-      "<b>6. ¡El teléfono musical! (10 min · 10 puntos). En fila.</b> El primero oye una frase de una canción y la pasa cantando bajito. El último la canta. 10 puntos si llega bien, 5 si llega a medias.",
-      "<b>7. ¡El gran popurrí! (15 min · 20 puntos).</b> Cada equipo recibe cinco canciones y en 5 minutos prepara un popurrí de 2 minutos mezclando trozos, cantando y bailando. Puntos: interpretación, creatividad, coordinación y capacidad de animar (5 cada uno).",
-      "<b>8. ¡LA BATALLA FINAL: TURRÓN DURO CONTRA TURRÓN BLANDO! (10 a 15 min · 20 puntos).</b> Se deshacen los equipos y se sortean dos nuevos con papelitos o con la ruleta. Cada uno recibe una canción sorpresa y tiene 3 minutos para preparar una actuación con canto, baile y puesta en escena. Puntos: originalidad, coordinación, actitud y espectáculo (5 cada uno).",
+      "<b>¡Que se oiga ese grito! (5 min · 5 puntos).</b> Cada equipo inventa un nombre y un grito de guerra en 2 minutos y lo presenta. Se valora originalidad, coordinación y entusiasmo.",
+      "<b>¡Continúa la canción! (10 min · 10 puntos). Por parejas.</b> Suena una canción o un villancico y se corta de golpe. La pareja sigue cantando. 2 puntos si aciertan y 1 más si completan la frase siguiente. Si fallan, rebota al otro equipo.",
+      "<b>¡Canta con una sola vocal! (8 min · 10 puntos). Grupos pequeños.</b> Cada equipo recibe una canción y una vocal. En 2 minutos la adaptan y la cantan solo con esa vocal. 5 puntos si el otro equipo la adivina y 5 para la mejor interpretación.",
+      "<b>¡Dime una canción que…! (10 min · 10 puntos). Por parejas.</b> La ruleta lanza una palabra (NOCHE, ESTRELLA, PAZ, CORAZÓN…). En 10 segundos, la pareja canta un trozo de una canción que la contenga.",
+      "<b>¡FUROR DANCE! (15 min · 20 puntos). Equipos completos.</b> La misma canción sorpresa para los dos equipos. 8 minutos para preparar una coreografía de 2 minutos: participan todos, al menos tres movimientos distintos, un cambio de formación y un momento coordinado. Puntos: originalidad 5, coordinación 5, aprovechar la música 4, participación 3, energía 3.",
+      "<b>¡El teléfono musical! (10 min · 10 puntos). En fila.</b> El primero oye una frase de una canción y la pasa cantando bajito. El último la canta. 10 puntos si llega bien, 5 si llega a medias.",
+      "<b>¡El gran popurrí! (15 min · 20 puntos).</b> Cada equipo recibe cinco canciones y en 5 minutos prepara un popurrí de 2 minutos mezclando trozos, cantando y bailando. Puntos: interpretación, creatividad, coordinación y capacidad de animar (5 cada uno).",
+      "<b>¡La batalla final: turrón duro contra turrón blando! (10 a 15 min · 20 puntos).</b> Se deshacen los equipos y se sortean dos nuevos con papelitos o con la ruleta. Cada uno recibe una canción sorpresa y tiene 3 minutos para preparar una actuación con canto, baile y puesta en escena. Puntos: originalidad, coordinación, actitud y espectáculo (5 cada uno).",
       "Se anuncia el equipo ganador… ¡y que no falte el mítico grito de FUROR para cerrar!"
     ],
     ideas: [
       "El profesor es el maestro de ceremonias: presenta cada prueba, controla tiempos y música, lleva el marcador y mantiene el suspense.",
       "La batalla final se sortea para que los equipos se mezclen y nadie se quede fuera. Si os gusta más, se puede hacer por cursos o por filas de la clase.",
       "Si solo tenéis 55 minutos, quedaos con las pruebas 1, 2, 4, 5 y 8.",
-      "<b>Con iPad:</b> el marcador y la ruleta funcionan también en un iPad, por si los lleva un alumno ayudante."
+      "<b>En pantalla:</b> el botón «Empezar el FUROR» abre la presentación de Mariola con todas las fases, una detrás de otra. Cada fase trae lo que necesita (reloj, ruleta de palabras, sorteo de villancicos y vocales, frases para el teléfono, reparto del popurrí y sorteo de equipos) y el marcador va siempre abajo. Tiene versión navideña (villancicos) y versión original (canciones).",
+      "<b>Con iPad:</b> la presentación también funciona en un iPad, por si la lleva un alumno ayudante."
     ],
     ipad: true,
     herramientas: [
-      { texto: "Marcador y cronómetro", url: "herramientas/marcador.html?equipos=2" },
-      { texto: "Ruleta de palabras", url: "herramientas/ruleta.html?set=furor" },
-      { texto: "Sorteo de la batalla final", url: "herramientas/ruleta.html?set=equipos" },
-      { texto: "Presentación de Mariola (versión Navidad)", url: "https://gamma.app/docs/Furor-navideno-c5w79eqbutprjul" },
-      { texto: "Presentación de Mariola (versión original)", url: "https://gamma.app/docs/1-Que-se-oiga-ese-grito-yo92u277ssoltc9" }
+      { texto: "Empezar el FUROR", url: "herramientas/furor.html" }
     ],
     autoria: "Propuesta de Mariola"
   },
@@ -462,11 +459,11 @@ const JUEGOS = [
     pasos: [
       "Imprimid los sobres: uno por prueba y por equipo. Cada equipo empieza con el sobre 1 y su mensaje de misión.",
       "Al resolver una prueba, el equipo obtiene una clave y la escribe en el candado del proyector (o se la dice al profesor). Si es correcta, recibe el sobre siguiente.",
-      "<b>1. El lenguaje secreto de los símbolos:</b> la luna, las estrellas, la serpiente…",
-      "<b>2. Murillo y la ciudad de la Inmaculada.</b>",
-      "<b>3. Dos pintores, una misma creencia:</b> Velázquez y Murillo.",
-      "<b>4. Sevilla, defensora de la Inmaculada:</b> ordenar los hechos desde el siglo XVII hasta 1854.",
-      "<b>5. El documento perdido:</b> qué significa realmente la Inmaculada y quién proclamó el dogma.",
+      "<b>El lenguaje secreto de los símbolos:</b> la luna, las estrellas, la serpiente…",
+      "<b>Murillo y la ciudad de la Inmaculada.</b>",
+      "<b>Dos pintores, una misma creencia:</b> Velázquez y Murillo.",
+      "<b>Sevilla, defensora de la Inmaculada:</b> ordenar los hechos desde el siglo XVII hasta 1854.",
+      "<b>El documento perdido:</b> qué significa realmente la Inmaculada y quién proclamó el dogma.",
       "<b>Cierre:</b> puesta en común y una última pregunta: «¿Por qué creéis que el arte fue tan importante para transmitir y difundir la devoción a la Inmaculada?»"
     ],
     ideas: [

@@ -1,10 +1,11 @@
 /* Service worker de Juegos de Navidad.
    Sube el número de VERSION cada vez que cambies la web, para que los móviles y ordenadores descarguen lo nuevo.
    Guarda toda la web para que funcione sin conexión (útil en clase si falla la wifi). */
-const VERSION = 'navidad-v1';
+const VERSION = 'navidad-v2';
 const BASICO = [
   './',
   'css/estilo.css',
+  'css/juego.css',
   'favicon.ico',
   'herramientas/bingo-humano.html',
   'herramientas/bingo.html',
@@ -12,6 +13,7 @@ const BASICO = [
   'herramientas/comun.js',
   'herramientas/escape.html',
   'herramientas/escondido.html',
+  'herramientas/furor.html',
   'herramientas/herr.css',
   'herramientas/marcador.html',
   'herramientas/quiz.html',
@@ -33,6 +35,8 @@ const BASICO = [
   'js/bingo-humano.js',
   'js/datos.js',
   'js/escape.js',
+  'js/juego.js',
+  'juego.html',
   'manifest.webmanifest',
 ];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASICO)).then(() => self.skipWaiting())); });

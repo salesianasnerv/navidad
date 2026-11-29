@@ -68,8 +68,8 @@
     const rej = $("#rejilla");
     rej.innerHTML = "";
     juegosDe(etapa).filter(j => filtro === "todos" || j.tipo === filtro).forEach(j => {
-      const b = document.createElement("button");
-      b.type = "button";
+      const b = document.createElement("a");
+      b.href = "juego.html?id=" + encodeURIComponent(j.id) + "&etapa=" + etapa;
       b.className = "tarjeta t-" + j.tipo;
       b.innerHTML = `<span class="franja" aria-hidden="true"></span>
         <span class="cuerpo">
@@ -83,7 +83,6 @@
             ${j.autoria ? '<span class="chip propuesta">Del profesorado</span>' : ""}
           </span>
         </span>`;
-      b.addEventListener("click", () => abrir(j.id));
       rej.appendChild(b);
     });
   }
@@ -103,44 +102,6 @@
     }
   }
 
-  /* ---------- Ficha ---------- */
-  const dlg = $("#ficha");
-  function abrir(id) {
-    const j = JUEGOS.find(x => x.id === id);
-    if (!j) return;
-    const nota = j.etapaNota && j.etapaNota[etapa];
-    const nombresEtapas = j.etapas.map(e => ETAPAS.find(x => x.id === e).nombre).join(" · ");
-    dlg.className = "ficha t-" + j.tipo;
-    dlg.innerHTML = `
-      <div class="ficha-cab">
-        <span class="chip">${esc(TIPOS[j.tipo])}</span> <span class="chip">${esc(nombresEtapas)}</span>
-        <h2 id="ficha-titulo">${esc(j.titulo)}</h2>
-        <button class="cerrar" type="button" aria-label="Cerrar">×</button>
-      </div>
-      <div class="ficha-cuerpo">
-        <div class="datos">
-          <div class="dato"><b>Tiempo</b>${esc(j.tiempo)}</div>
-          <div class="dato"><b>Cómo se agrupan</b>${esc(j.grupos)}</div>
-        </div>
-        <div class="dato"><b>Material</b>${esc(j.material)}</div>
-        ${nota ? `<h3>En ${esc(ETAPAS.find(x => x.id === etapa).nombre)}</h3><div class="nota-etapa">${nota}</div>` : ""}
-        <h3>Cómo se juega</h3>
-        <ol>${j.pasos.map(p => `<li>${p}</li>`).join("")}</ol>
-        ${j.ideas ? `<h3>${j.id === "carta" ? "Preguntas para proyectar" : "Ideas y consejos"}</h3><ul>${j.ideas.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
-        ${j.herramientas ? `<div class="botones">${j.herramientas.map((h, i) => {
-          const ext = /^https?:/.test(h.url);
-          return `<a class="boton${i ? " sec" : ""}" href="${esc(h.url)}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(h.texto)}${ext ? " ↗" : ""}</a>`;
-        }).join("")}</div>` : ""}
-        ${j.autoria ? `<p class="autoria">${esc(j.autoria)}</p>` : ""}
-      </div>`;
-    dlg.querySelector(".cerrar").addEventListener("click", () => dlg.close());
-    if (!dlg.open) dlg.showModal();
-    dlg.scrollTop = 0;
-    if (history.replaceState) history.replaceState(null, "", "#" + etapa + "/" + j.id);
-  }
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => { if (history.replaceState) history.replaceState(null, "", "#" + etapa); });
-
   /* ---------- Música ---------- */
   const listas = $("#listas"), repro = $("#reproductor");
   function ponerLista(i) {
@@ -158,16 +119,11 @@
   });
   ponerLista(0);
 
-  /* ---------- Herramientas ---------- */
-  $("#herr").innerHTML = HERRAMIENTAS.map(h =>
-    `<a href="${esc(h.url)}"><span class="ic" aria-hidden="true">${h.icono}</span><span><b>${esc(h.titulo)}</b><span>${esc(h.texto)}</span></span></a>`
-  ).join("");
-
   /* ---------- Arranque con enlace directo (#eso/furor) ---------- */
   const [hE, hJ] = location.hash.slice(1).split("/");
   if (ETAPAS.some(e => e.id === hE)) etapa = hE;
   ponerEtapa(etapa, true);
-  if (hJ) abrir(hJ);
+  if (hJ) location.replace("juego.html?id=" + encodeURIComponent(hJ) + "&etapa=" + etapa);
 
   /* ---------- Nieve suave en la cabecera ---------- */
   const cv = $("#nieve");

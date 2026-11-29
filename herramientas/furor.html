@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:image" content="https://navidad-nervion.vercel.app/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>FUROR navideño · Juegos de Navidad</title>
+<style>
+body{overflow-x:hidden;background:radial-gradient(ellipse at 20% 0%,rgba(255,61,154,.28),transparent 45%),radial-gradient(ellipse at 90% 10%,rgba(60,220,255,.22),transparent 45%),linear-gradient(160deg,#241046,#120726 70%) fixed}
+.cabd .fase span{font-family:var(--f-texto);font-weight:800;color:#ffd166;font-size:.75em;margin-left:10px;letter-spacing:.06em;text-transform:uppercase}
+.cabd h2{text-shadow:0 0 24px rgba(255,61,154,.55)}
+.instr{border-top:8px solid #ff3d9a}
+.instr p{margin:0 0 .6em}
+.instr .crit{font-size:.85em;color:var(--suave)}
+.marcas-f{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.marcas-f div{flex:1;min-width:130px;border-radius:20px;padding:10px 14px;text-align:center;border:3px solid #3cdcff;color:#13456a}
+.marcas-f div.uno{background:#ff3d9a;border-color:#ff3d9a;color:#fff}
+.marcas-f small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.62em}
+.marcas-f b{font-family:var(--f-titulo);font-size:1.5em}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.tres div{background:#f3e9ff;border-radius:16px;padding:10px;font-weight:800;font-size:.9em}
+.tres b{display:block;font-family:var(--f-titulo);color:#ff3d9a;font-size:1.4em}
+.tres small{display:block;font-weight:400;color:var(--suave)}
+.caja{border-color:rgba(60,220,255,.35);background:rgba(255,255,255,.06)}
+.caja h3{color:#ffd166}
+.portada h2{color:#fff;text-shadow:0 0 18px #ff3d9a,0 0 40px #ff3d9a,0 8px 0 #7a1650}
+.indice{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px;max-width:1000px}
+.indice button{border:2px solid rgba(60,220,255,.4);background:rgba(255,255,255,.06);color:#fff;border-radius:14px;padding:8px 12px;font-weight:800;display:flex;gap:8px;align-items:center}
+.indice button b{width:26px;height:26px;border-radius:50%;background:#ff3d9a;display:grid;place-items:center;font-family:var(--f-titulo)}
+.luces{display:none}
+.escena{flex:1;display:flex;flex-direction:column;width:100%;max-width:1400px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 12px}
+.diapo{flex:1;display:flex;flex-direction:column;gap:14px;animation:entra .45s ease}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}}
+.cabd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cabd .fase{font-family:var(--f-titulo);font-weight:700;color:var(--oro);font-size:clamp(1rem,1.8vw,1.4rem)}
+.cabd h2{font-family:var(--f-titulo);font-size:clamp(2rem,5vw,4rem);line-height:1;margin:2px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-weight:800;font-size:clamp(.9rem,1.4vw,1.1rem)}
+.chips .pts{background:var(--oro);color:var(--abeto)}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;flex:1;align-items:start}
+@media (max-width:900px){.cuerpo{grid-template-columns:minmax(0,1fr)}}
+.instr{background:var(--papel);color:var(--tinta);border-radius:26px;padding:clamp(16px,2.4vw,28px);font-size:clamp(1.05rem,1.9vw,1.5rem);line-height:1.45;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.instr ul{margin:0;padding-left:1.1em}
+.instr li{margin-bottom:.45em}
+.instr table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9em}
+.instr td{padding:6px 10px;border-bottom:1px dashed #d8c69e}
+.instr td:last-child{text-align:right;font-family:var(--f-titulo);font-weight:700;color:var(--rojo)}
+.extra{display:grid;gap:14px}
+.caja{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;text-align:center}
+.caja h3{margin:0 0 10px;font-family:var(--f-titulo);color:var(--oro-claro);font-size:1.2rem}
+.grande{font-family:var(--f-titulo);font-weight:700;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05;color:#fff;margin:8px 0;word-break:break-word}
+.grande.nuevo{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.reloj{font-family:var(--f-titulo);font-weight:700;font-size:clamp(3rem,7vw,5.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.reloj.fin{color:#ff8a8f;animation:lat .5s infinite}
+@keyframes lat{50%{transform:scale(1.06)}}
+.mini{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.mini button{border:0;border-radius:999px;padding:7px 12px;font-weight:800;background:rgba(255,255,255,.14);color:var(--papel)}
+.mini button.on{background:var(--oro);color:var(--abeto)}
+.lista{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.lista span{background:rgba(255,255,255,.12);border-radius:10px;padding:5px 10px;font-weight:700}
+.sorteo{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:10px}
+.sorteo span{border-radius:12px;padding:8px 4px;font-family:var(--f-titulo);font-weight:700;font-size:1.2rem}
+.sorteo .d{background:#c46b16}.sorteo .b{background:#f7dc9b;color:var(--abeto)}
+.portada{flex:1;display:grid;place-items:center;text-align:center}
+.portada h2{font-family:var(--f-titulo);font-size:clamp(4rem,14vw,11rem);line-height:.9;margin:0;color:var(--oro);text-shadow:0 8px 0 var(--rojo),0 0 40px rgba(233,180,76,.5);letter-spacing:.02em}
+.portada p{font-size:clamp(1.3rem,3vw,2.2rem);margin:16px 0 0;font-family:var(--f-titulo)}
+.portada .em{font-size:clamp(3rem,8vw,5rem)}
+.resumen td{font-size:.95em}
+/* marcador fijo */
+.marcador{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:rgba(6,26,20,.92);padding:10px max(16px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));border-top:3px solid var(--oro)}
+.eq{display:flex;align-items:center;gap:8px;min-width:0}
+.eq.b{flex-direction:row-reverse}
+.eq input{min-width:0;flex:1;background:transparent;border:0;color:#fff;font-family:var(--f-titulo);font-weight:700;font-size:clamp(1rem,2vw,1.4rem);text-align:inherit}
+.eq.a input{text-align:left}.eq.b input{text-align:right}
+.eq .p{font-family:var(--f-titulo);font-weight:700;font-size:clamp(1.8rem,3.6vw,2.8rem);min-width:2ch;text-align:center;color:var(--oro)}
+.eq .bs{display:flex;gap:4px;flex-wrap:wrap}
+.eq .bs button{border:0;border-radius:10px;padding:6px 9px;font-weight:800;background:var(--c);color:#fff}
+.eq .bs button.r{background:rgba(255,255,255,.15)}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{border:0;border-radius:50%;width:48px;height:48px;font-size:1.4rem;background:var(--rojo);color:#fff}
+.nav span{font-weight:800;min-width:3.5em;text-align:center}
+@media (max-width:760px){.marcador{grid-template-columns:1fr 1fr}.nav{grid-column:1/-1;justify-content:center;order:-1}.eq .bs button{padding:5px 7px}}
+.confeti{position:fixed;inset:0;pointer-events:none;z-index:30}
+.marcador{border-top-color:#ff3d9a;background:rgba(18,7,38,.94)}
+@media (max-width:760px){.eq{flex-wrap:wrap}.eq input{flex-basis:100%;order:-1;font-size:1rem}}
+</style>
+</head>
+<body data-titulo="FUROR navideño">
+<div class="escena" id="escena"></div>
+<div class="marcador" id="marcador">
+  <div class="eq a" style="--c:#b8282f"><span class="p" id="pA">0</span><input id="nA" aria-label="Nombre del equipo 1"><span class="bs" data-e="A"></span></div>
+  <div class="nav"><button type="button" id="ant" aria-label="Anterior">‹</button><span id="pag"></span><button type="button" id="sig" aria-label="Siguiente">›</button></div>
+  <div class="eq b" style="--c:#1f6b52"><span class="p" id="pB">0</span><input id="nB" aria-label="Nombre del equipo 2"><span class="bs" data-e="B"></span></div>
+</div>
+<canvas class="confeti" id="confeti"></canvas>
+<script src="comun.js"></script>
+<script>
+/* ======================= CONTENIDO (propuesta de Mariola, versión navideña) ======================= */
+const VILLANCICOS = ["Los peces en el río", "Campana sobre campana", "Ande, ande, ande, la Marimorena", "El tamborilero", "Hacia Belén va una burra", "Arre borriquito", "Ya vienen los Reyes Magos", "Mi burrito sabanero", "Noche de paz", "Dime, Niño, ¿de quién eres?", "Feliz Navidad", "Blanca Navidad", "La nochebuena se viene", "Pastores, venid"];
+const POP = ["All I Want for Christmas Is You", "Last Christmas", "Jingle Bell Rock", "Rockin' Around the Christmas Tree", "Feliz Navidad", "Santa Tell Me", "Underneath the Tree", "Let It Snow!", "It's Beginning to Look a Lot Like Christmas", "Mistletoe", "Holly Jolly Christmas", "Sleigh Ride"];
+const PALABRAS = ["NOCHE", "ESTRELLA", "NIEVE", "AMOR", "PAZ", "CIELO", "ÁNGEL", "NAVIDAD", "CORAZÓN", "LUZ", "FIESTA", "CAMPANA", "SOL", "AMIGO", "LUNA", "REY", "NIÑO", "FRÍO", "BAILAR", "CANTAR", "FELIZ", "VIDA", "MAR", "BESO"];
+const FRASES = ["Pero mira cómo beben los peces en el río", "Campana sobre campana, y sobre campana una", "Ande, ande, ande, la Marimorena", "Hacia Belén va una burra, rin, rin", "Arre borriquito, arre burro, arre", "Ya vienen los Reyes Magos, caminito de Belén", "La nochebuena se viene, la nochebuena se va", "Noche de paz, noche de amor"];
+const VOCALES = ["A", "E", "I", "O", "U"];
+
+/* Texto de las presentaciones de Mariola (Gamma), con dos versiones: navideña y original.
+   V = "n" (navideña) u "o" (original). La batalla final se juega con equipos sorteados. */
+let V = (leer("navidad-furor", {}).v) || "n";
+const T = (n, o) => V === "n" ? n : o;
+const PAL_N = ["NOCHE", "ESTRELLA", "NIÑO", "BELÉN", "PASTORES", "CAMPANA", "REY", "PECES", "RÍO", "BURRO", "NIEVE", "PAZ", "AMOR", "CIELO", "ÁNGEL", "MARÍA", "LUNA", "TAMBOR", "NAVIDAD", "GLORIA", "NOCHEBUENA", "PORTAL"];
+const PAL_O = ["AMOR", "NOCHE", "FIESTA", "VERANO", "CORAZÓN", "VIDA", "SOL", "AMISTAD", "MAR", "BAILAR", "LUNA", "BESO", "CIELO", "LIBRE", "LOCO", "FUEGO", "SUEÑO", "SIEMPRE"];
+function datos() { return [
+  { tipo: "portada" },
+  { fase: "Antes de empezar", sup: "El profesor es el presentador", titulo: "Así funciona el FUROR", chips: ["⏱ 85 a 90 min", "👥 Dos equipos"],
+    instr: `<ul><li><b>Presentador:</b> el profesor explica las pruebas, da paso a ${T("los villancicos", "las canciones")}, controla los tiempos y lleva el marcador.</li>
+      <li><b>Equipos:</b> dos grandes equipos, equilibrados. Algunas pruebas son con todo el equipo, otras por parejas y otras con representantes.</li>
+      <li><b>Material:</b> ordenador, proyector y altavoces. ${T("¡Vale traer gorros, panderetas, zambombas y complementos navideños!", "¡Vale traer gafas, complementos y silbatos!")}</li>
+      <li>El <b>marcador</b> está siempre abajo: escribid ahí el nombre de cada equipo cuando lo tengáis.</li></ul>`,
+    extra: "resumen" },
+  { fase: "Fase 1", sup: T("Desafío inicial · FUROR navideño", "Desafío inicial · FUROR"), titulo: T("¡Que se oiga ese villancico!", "¡Que se oiga ese grito!"), chips: ["⏱ 5 min", "👥 Equipos completos"], pts: 5,
+    instr: `<p>En equipos, inventad un ${T("nombre navideño y un grito de guerra o estribillo festivo coordinado", "nombre potente y un grito de guerra coordinado")}. ¡Tenéis <b>2 minutos</b> para prepararlo antes de saltar al escenario!</p>
+      <p class="crit">Criterios del jurado: originalidad, ${T("espíritu navideño, ", "")}sincronización y entusiasmo total.</p>`,
+    marcas: [["Premio al ganador", "+5 pts"], ["Tiempo de fase", "5 min"]], extra: "reloj", seg: 120 },
+  { fase: "Fase 2", sup: "Duelo por parejas", titulo: T("¡Continúa el villancico!", "¡Continúa la canción!"), chips: ["⏱ 10 min", "👫 Por parejas"], pts: 10,
+    instr: `<p>Por parejas alternas: escuchad ${T("el villancico", "el tema")} atentamente. En cuanto se corte la música, <b>seguid cantando la letra</b> sin dudar.</p><p>Si la pareja falla, ¡<b>rebote inmediato</b> para el equipo rival!</p>`,
+    marcas: [["Acierto", "2 pts"], ["Extra frase", "+1 pto"], ["Duración", "10 min"]], extra: "canciones" },
+  { fase: "Fase 3", sup: "Reto de vocal única", titulo: "¡Canta con una sola vocal!", chips: ["⏱ 8 min", "👥 Grupos pequeños"], pts: 10,
+    instr: `<p>En grupos reducidos recibiréis ${T("un villancico secreto", "una canción secreta")} y una vocal asignada (A, E, I, O, U). Adaptad el estribillo <b>sustituyendo todas las vocales por esa letra</b>.</p><p>Disponéis de <b>2 minutos</b> de preparación. ¡El equipo contrario debe adivinar ${T("el villancico", "el tema")} original!</p>`,
+    marcas: [["Si adivinan", "5 pts"], ["Mejor show", "5 pts"], ["Tiempo", "8 min"]], extra: "vocal", seg: 120 },
+  { fase: "Fase 4", sup: "La ruleta", titulo: T("¡Dime un villancico que…!", "¡Dime una canción que…!"), chips: ["⏱ 10 min", "👫 Por parejas"], pts: 10,
+    instr: `<p>Por parejas: la ruleta gira y marca una <b>palabra al azar</b>. ¡Tenéis solo <b>10 segundos</b> de reloj para arrancar a cantar un fragmento que la contenga!</p><p>Si no lo conseguís a tiempo, ¡rebote inmediato para el equipo rival!</p>`,
+    marcas: [["Puntos", "10 pts"], ["Total", "10 min"]], extra: "palabra", seg: 10 },
+  { fase: "Fase 5", sup: "Coreografía colectiva", titulo: T("¡FUROR DANCE navideño!", "¡FUROR DANCE!"), chips: ["⏱ 15 min", "👥 Equipos completos"], pts: 20,
+    instr: `<p>Ambos equipos reciben ${T("el mismo villancico sorpresa", "la misma canción sorpresa")} y tienen <b>8 minutos</b> para preparar su coreografía.</p><p>Actuad <b>exactamente 2 minutos</b>: participad todos, incluid tres movimientos, un cambio de formación y un momento coordinado.</p>
+      <table><tr><td>Originalidad</td><td>5</td></tr><tr><td>Coordinación</td><td>5</td></tr><tr><td>Música</td><td>4</td></tr><tr><td>Participación</td><td>3</td></tr><tr><td>Energía</td><td>3</td></tr></table>`,
+    marcas: [["Máximo en juego", "20 pts"], ["Duración total", "15 min"]], extra: "sorpresa", seg: 480 },
+  { fase: "Fase 6", sup: "En fila india", titulo: T("¡El teléfono de villancicos!", "¡El teléfono musical!"), chips: ["⏱ 10 min", "🚶 Equipos en fila"], pts: 10,
+    instr: `<p>En fila india de espaldas: el primer jugador escucha ${T("el verso de un villancico", "la frase musical")} del profesor y lo transmite al siguiente <b>cantando muy bajito al oído</b>. ¡El último de la fila debe cantar a viva voz lo que ha llegado!</p>
+      <div class="tres"><div><b>01</b>${T("Verso", "Frase")} secreto<small>El profesor se lo susurra al primero.</small></div><div><b>02</b>Cadena al oído<small>Se pasa cantando bajito por toda la fila.</small></div><div><b>03</b>Canto final<small>El último canta lo que ha entendido.</small></div></div>`,
+    marcas: [["Frase exacta", "10 pts"], ["Parte conservada", "5 pts"], ["Duración", "10 min"]], extra: "frase" },
+  { fase: "Fase 7", sup: "Mashup de equipo", titulo: T("¡El gran popurrí de villancicos!", "¡El gran popurrí!"), chips: ["⏱ 15 min", "👥 Equipos completos"], pts: 20,
+    instr: `<p>Cada equipo recibe <b>5 ${T("villancicos", "canciones")} variad${T("os", "as")}</b>. Tenéis <b>5 minutos</b> para montar un popurrí continuo de <b>2 minutos</b>, cantando y bailando.</p>
+      <table><tr><td>Canto · Interpretación</td><td>5</td></tr><tr><td>Mezcla · Creatividad</td><td>5</td></tr><tr><td>Equipo · Coordinación</td><td>5</td></tr><tr><td>Público · Animación</td><td>5</td></tr></table>`,
+    marcas: [["Máximo posible", "20 pts"], ["Tiempo total", "15 min"]], extra: "popurri", seg: 300 },
+  { fase: "Fase 8", sup: "Duelo definitivo · Turrón duro contra turrón blando", titulo: T("¡La batalla final navideña!", "¡La batalla final!"), chips: ["⏱ 10 a 15 min", "🎲 Equipos nuevos"], pts: 20,
+    instr: `<p>Dejad los equipos iniciales: <b>sorteamos dos grupos nuevos</b>, Turrón duro y Turrón blando, para que todos se mezclen. Cada grupo recibe ${T("un villancico sorpresa", "una canción sorpresa")} y dispone de <b>3 minutos</b> para preparar una actuación con canto, baile y puesta en escena${T(" festiva", "")}. El profesor anuncia al ganador.</p>
+      <table><tr><td>Show · Originalidad</td><td>5</td></tr><tr><td>Ritmo · Coordinación</td><td>5</td></tr><tr><td>Pasión · Actitud</td><td>5</td></tr><tr><td>Impacto · Espectáculo</td><td>5</td></tr></table>`,
+    marcas: [["Puntos decisivos", "hasta 20 pts"], ["Tiempo de fase", "10–15 min"]], extra: "sorteo", seg: 180 },
+  { tipo: "final" }
+]; }
+let D = datos();
+
+/* ======================= MARCADOR ======================= */
+let M = leer("navidad-furor", { A: 0, B: 0, nA: "Equipo Turrón", nB: "Equipo Polvorón", i: 0 });
+const $ = id => document.getElementById(id);
+$("nA").value = M.nA; $("nB").value = M.nB;
+$("nA").addEventListener("input", () => { M.nA = $("nA").value; guardar("navidad-furor", M); });
+$("nB").addEventListener("input", () => { M.nB = $("nB").value; guardar("navidad-furor", M); });
+document.querySelectorAll(".bs").forEach(s => {
+  const e = s.dataset.e;
+  s.innerHTML = `<button class="r" data-v="-1" aria-label="Restar 1">−1</button>` + [1, 2, 5, 10, 20].map(v => `<button data-v="${v}">+${v}</button>`).join("");
+  s.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { M[e] = Math.max(0, M[e] + +b.dataset.v); guardar("navidad-furor", M); puntos(); if (+b.dataset.v > 0) campanita(); }));
+});
+function puntos() { $("pA").textContent = M.A; $("pB").textContent = M.B; }
+puntos();
+
+/* ======================= DIAPOSITIVAS ======================= */
+let reloj = null;
+function crono(seg) {
+  let resto = seg, fin = 0, raf = 0, va = false;
+  const el = () => $("rl"), bt = () => $("rlb");
+  const pinta = () => { const s = Math.max(0, Math.ceil(resto)); el().textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); el().classList.toggle("fin", resto <= 0); };
+  const tic = () => { resto = (fin - performance.now()) / 1000; if (resto <= 0) { resto = 0; va = false; pitido(3); bt().textContent = "▶ Empezar"; } pinta(); if (va) raf = requestAnimationFrame(tic); };
+  reloj = { parar() { va = false; cancelAnimationFrame(raf); } };
+  pinta();
+  bt().addEventListener("click", () => { if (va) { va = false; cancelAnimationFrame(raf); bt().textContent = "▶ Seguir"; return; } if (resto <= 0) resto = seg; va = true; fin = performance.now() + resto * 1000; bt().textContent = "⏸ Pausa"; tic(); });
+  $("rlr").addEventListener("click", () => { va = false; cancelAnimationFrame(raf); resto = seg; bt().textContent = "▶ Empezar"; pinta(); });
+}
+const cajaReloj = (seg, t) => `<div class="caja"><h3>${t || "Reloj"}</h3><div class="reloj" id="rl"></div><div class="mini"><button type="button" id="rlb">▶ Empezar</button><button type="button" id="rlr">↺</button></div></div>`;
+function sorteoBoton(id, lista, titulo, n = 1) {
+  return `<div class="caja"><h3>${titulo}</h3><div class="grande" id="${id}">?</div><div class="mini"><button type="button" data-sortea="${id}">🎲 Sortear</button></div></div>`;
+}
+function animarSorteo(id, lista, cuenta = 1) {
+  const el = $(id); let k = 0;
+  const iv = setInterval(() => { el.textContent = barajar(lista).slice(0, cuenta).join(" · "); if (++k > 12) { clearInterval(iv); el.classList.remove("nuevo"); void el.offsetWidth; el.classList.add("nuevo"); campanita(); } }, 70);
+}
+function extra(d) {
+  switch (d.extra) {
+    case "resumen": return `<div class="instr resumen"><b>Las 8 pruebas</b><table>${D.filter(x => x.pts).map(x => `<tr><td>${x.titulo}</td><td>${x.pts}</td></tr>`).join("")}<tr><td><b>Total</b></td><td>${D.reduce((a, x) => a + (x.pts || 0), 0)}</td></tr></table></div>`;
+    case "reloj": return cajaReloj(d.seg, "Tiempo para preparar");
+    case "canciones": return `<div class="caja"><h3>${T("Villancicos para cortar", "Ideas: canciones que se sepan")}</h3><div class="lista">${(V === "n" ? VILLANCICOS : POP).map(c => `<span>${c}</span>`).join("")}</div></div>`;
+    case "vocal": return `<div class="caja"><h3>${T("Villancico y vocal", "Canción y vocal")}</h3><div class="grande" id="sv">?</div><div class="mini"><button type="button" id="bsv">🎲 Sortear</button></div></div>` + cajaReloj(d.seg, "Tiempo para prepararlo");
+    case "palabra": return `<div class="caja"><h3>${T("Un villancico que diga…", "Una canción que diga…")}</h3><div class="grande" id="sp">?</div><div class="mini"><button type="button" id="bsp">🎡 Nueva palabra</button></div></div>` + cajaReloj(d.seg, "10 segundos");
+    case "sorpresa": return `<div class="caja"><h3>${T("Villancico sorpresa", "Canción sorpresa")}</h3><div class="grande" id="ss" style="font-size:clamp(1.6rem,3.6vw,2.8rem)">?</div><div class="mini"><button type="button" id="bss">🎲 Sortear</button></div></div>` + `<div class="caja"><h3>Reloj</h3><div class="reloj" id="rl"></div><div class="mini"><button type="button" class="on" data-s="480">Preparar · 8 min</button><button type="button" data-s="120">Actuación · 2 min</button></div><div class="mini"><button type="button" id="rlb">▶ Empezar</button><button type="button" id="rlr">↺</button></div></div>`;
+    case "frase": return `<div class="caja"><h3>${T("Verso secreto", "Frase secreta")} (¡que no lo vea la fila!)</h3><div class="grande" id="sf" style="font-size:clamp(1.6rem,3.6vw,2.8rem)">👀 Pulsa para verla</div><div class="mini"><button type="button" id="bsf">🎲 Otra frase</button><button type="button" id="hsf">🙈 Ocultar</button></div></div>`;
+    case "popurri": return `<div class="caja"><h3>${T("Villancicos", "Canciones")} de cada equipo</h3><div id="spo" class="lista" style="flex-direction:column"></div><div class="mini"><button type="button" id="bspo">🎲 Repartir canciones</button></div></div>` + cajaReloj(d.seg, "5 minutos para prepararlo");
+    case "sorteo": return `<div class="caja"><h3>¿Cuántos sois en clase?</h3><div class="mini"><input id="nal" type="number" min="4" max="40" value="28" style="width:90px;font:inherit;font-weight:800;text-align:center;border:0;border-radius:10px;padding:6px"><button type="button" id="bso">🎲 Sortear equipos</button></div><p style="margin:8px 0 0">Cada uno busca su número de lista:</p><div class="sorteo" id="so"></div><div class="mini"><span style="background:#c46b16;border-radius:999px;padding:4px 12px;font-weight:800">Turrón duro</span><span style="background:#f7dc9b;color:#0f3b2e;border-radius:999px;padding:4px 12px;font-weight:800">Turrón blando</span></div></div>` + cajaReloj(d.seg, "3 minutos para preparar");
+  }
+  return "";
+}
+function enganchar(d) {
+  if ($("rl")) crono(d.seg || 120);
+  if (d.extra === "vocal") $("bsv").addEventListener("click", () => animarSorteo("sv", (V === "n" ? VILLANCICOS : POP).flatMap(v => VOCALES.map(a => `${v} · con la ${a}`))));
+  if (d.extra === "palabra") $("bsp").addEventListener("click", () => animarSorteo("sp", V === "n" ? PAL_N : PAL_O));
+  if (d.extra === "sorpresa") {
+    $("bss").addEventListener("click", () => animarSorteo("ss", V === "n" ? VILLANCICOS.concat(POP) : POP));
+    document.querySelectorAll("[data-s]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll("[data-s]").forEach(x => x.classList.toggle("on", x === b)); reloj && reloj.parar(); d.seg = +b.dataset.s; const n = $("rlb").cloneNode(true), r = $("rlr").cloneNode(true); $("rlb").replaceWith(n); $("rlr").replaceWith(r); crono(d.seg); }));
+  }
+  if (d.extra === "frase") {
+    if (V === "o") { $("sf").textContent = "El profesor elige una frase de una canción conocida"; $("bsf").remove(); $("hsf").remove(); return; }
+    let f = barajar(FRASES)[0];
+    $("bsf").addEventListener("click", () => { f = barajar(FRASES.filter(x => x !== f))[0]; $("sf").textContent = f; });
+    $("sf").addEventListener("click", () => { $("sf").textContent = f; });
+    $("hsf").addEventListener("click", () => { $("sf").textContent = "👀 Pulsa para verla"; });
+  }
+  if (d.extra === "popurri") $("bspo").addEventListener("click", () => {
+    const t = barajar(V === "n" ? VILLANCICOS : POP); campanita();
+    $("spo").innerHTML = `<div><b style="color:#ff9a9f">${M.nA}</b><div class="lista">${t.slice(0, 5).map(x => `<span>${x}</span>`).join("")}</div></div><div style="margin-top:10px"><b style="color:#8fe0bf">${M.nB}</b><div class="lista">${t.slice(5, 10).map(x => `<span>${x}</span>`).join("")}</div></div>`;
+  });
+  if (d.extra === "sorteo") $("bso").addEventListener("click", () => {
+    const n = Math.min(40, Math.max(4, +$("nal").value || 28));
+    const eq = barajar(Array.from({ length: n }, (_, k) => k % 2 ? "b" : "d"));
+    $("so").innerHTML = eq.map((e, k) => `<span class="${e}">${k + 1}</span>`).join(""); campanita();
+  });
+}
+function pintar() {
+  reloj && reloj.parar(); reloj = null;
+  const d = D[M.i], e = $("escena");
+  $("pag").textContent = (M.i + 1) + " / " + D.length;
+  $("ant").disabled = M.i === 0; $("sig").disabled = M.i === D.length - 1;
+  if (d.tipo === "portada") {
+    e.innerHTML = `<div class="diapo portada"><div><div class="em">${T("🎄🎤🔔", "🎤🎶🕺")}</div><h2>FUROR</h2><p>${T("¡Que empiece el espectáculo navideño!", "¡Que empiece el espectáculo!")}</p>
+      <div class="mini" style="margin-top:22px"><button type="button" data-v="n" class="${V === "n" ? "on" : ""}">🎄 Versión navideña (villancicos)</button><button type="button" data-v="o" class="${V === "o" ? "on" : ""}">🎤 Versión original (canciones)</button></div>
+      <div class="indice">${D.filter(x => x.pts).map((x, k) => `<button type="button" data-ir="${D.indexOf(x)}"><b>${k + 1}</b>${x.titulo}</button>`).join("")}</div>
+      <p style="font-size:1.05rem;font-family:var(--f-texto);opacity:.8;margin-top:18px">Pulsa › o la flecha derecha del teclado para empezar</p></div></div>`;
+    e.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { V = b.dataset.v; M.v = V; guardar("navidad-furor", M); D = datos(); pintar(); }));
+    e.querySelectorAll("[data-ir]").forEach(b => b.addEventListener("click", () => { M.i = +b.dataset.ir; guardar("navidad-furor", M); pintar(); }));
+  } else if (d.tipo === "final") {
+    const g = M.A === M.B ? "¡Empate!" : "¡Gana " + (M.A > M.B ? M.nA : M.nB) + "!";
+    e.innerHTML = `<div class="diapo portada"><div><div class="em">🏆</div><h2 style="font-size:clamp(3rem,9vw,7rem)">${g.replace(/</g, "&lt;")}</h2><p>${M.nA.replace(/</g, "&lt;")} ${M.A} · ${M.B} ${M.nB.replace(/</g, "&lt;")}</p><p style="margin-top:20px">Y ahora todos juntos… ¡FUROOOOR! 🎉</p></div></div>`;
+    confeti();
+  } else {
+    e.innerHTML = `<div class="diapo"><div class="cabd"><div><div class="fase">${d.fase} <span>${d.sup || ""}</span></div><h2>${d.titulo}</h2></div><div class="chips">${d.chips.map(c => `<span>${c}</span>`).join("")}</div></div>
+      <div class="cuerpo"><div class="instr">${d.instr}${d.marcas ? `<div class="marcas-f">${d.marcas.map(([a, b], k) => `<div class="${k ? "" : "uno"}"><small>${a}</small><b>${b}</b></div>`).join("")}</div>` : ""}</div><div class="extra">${extra(d)}</div></div></div>`;
+    enganchar(d);
+  }
+}
+function ir(k) { M.i = Math.min(D.length - 1, Math.max(0, M.i + k)); guardar("navidad-furor", M); pintar(); scrollTo(0, 0); }
+$("ant").addEventListener("click", () => ir(-1));
+$("sig").addEventListener("click", () => ir(1));
+document.addEventListener("keydown", e => { if (/INPUT|TEXTAREA/.test(e.target.tagName)) return; if (e.key === "ArrowRight" || e.key === "PageDown") ir(1); if (e.key === "ArrowLeft" || e.key === "PageUp") ir(-1); });
+/* Botón para reiniciar marcador */
+const rb = document.createElement("button"); rb.className = "pant"; rb.type = "button"; rb.textContent = "↺ Nuevo concurso";
+rb.addEventListener("click", () => { if (confirm("¿Poner el marcador a cero y volver a la portada?")) { M.A = M.B = 0; M.i = 0; guardar("navidad-furor", M); puntos(); pintar(); } });
+document.querySelector(".barra .pant") ? document.querySelector(".barra .pant").before(rb) : document.querySelector(".barra").append(rb);
+
+function confeti() {
+  const cv = $("confeti"), cx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#e9b44c", "#b8282f", "#2f8a6b", "#fdf7ec", "#5ab0ff"];
+  const ps = Array.from({ length: 160 }, () => ({ x: Math.random() * cv.width, y: -20 - Math.random() * cv.height, v: 2 + Math.random() * 3, r: Math.random() * 6, c: cols[Math.floor(Math.random() * 5)], g: Math.random() * 6 }));
+  let t = 0; (function f() { cx.clearRect(0, 0, cv.width, cv.height); ps.forEach(p => { p.y += p.v; p.x += Math.sin((t + p.g * 10) / 20); cx.fillStyle = p.c; cx.fillRect(p.x, p.y, 7, 11); }); if (++t < 420) requestAnimationFrame(f); else cx.clearRect(0, 0, cv.width, cv.height); })();
+}
+pintar();
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});</script>
+</body>
+</html>

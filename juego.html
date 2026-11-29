@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juegos de Navidad · Salesianas Nervión</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3b2e">
+<meta property="og:image" content="https://navidad-nervion.vercel.app/img/og.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/juego.css">
+</head>
+<body class="pag-juego">
+<header class="j-cab">
+  <div class="luces-tira" aria-hidden="true"></div>
+  <div class="contenedor j-barra">
+    <a class="j-volver" id="volver" href="index.html"><span aria-hidden="true">←</span> Todos los juegos</a>
+    <img class="j-logo" src="img/logo-blanco.png" alt="Escuelas Salesianas María Auxiliadora · Nervión · Sevilla" width="1200" height="375">
+  </div>
+  <div class="contenedor j-titular">
+    <span class="j-ic" id="ic" aria-hidden="true"></span>
+    <div>
+      <div class="j-chips" id="chips"></div>
+      <h1 id="titulo">Juego</h1>
+      <p id="resumen"></p>
+    </div>
+  </div>
+  <div class="contenedor j-acciones" id="acciones"></div>
+</header>
+<main class="contenedor j-cuerpo" id="cuerpo"></main>
+<footer class="pie"><div class="contenedor"><img src="img/logo-blanco.png" alt="Escuelas Salesianas María Auxiliadora · Nervión · Sevilla" width="1200" height="375"><p>Curso 2026-2027 · Juegos recogidos de las propuestas del profesorado y completados para todas las etapas.</p></div></footer>
+<script src="js/datos.js"></script>
+<script src="js/juego.js"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
+</body>
+</html>

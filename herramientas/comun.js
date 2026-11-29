@@ -1,7 +1,8 @@
 /* Cabecera común: botón volver, logo y pantalla completa. */
 (function () {
   const t = document.body.dataset.titulo || document.title;
-  const vuelta = document.body.dataset.volver || "../index.html#herramientas";
+  let vuelta = document.body.dataset.volver || "../index.html";
+  try { const r = new URL(document.referrer); if (r.origin === location.origin && /juego\.html/.test(r.pathname)) vuelta = document.referrer; } catch (e) {}
   const b = document.createElement("div");
   b.innerHTML = `<div class="luces" aria-hidden="true"></div><header class="barra no-imprimir">
     <a class="volver" href="${vuelta}"><span aria-hidden="true">←</span> Volver</a>
