@@ -379,8 +379,10 @@ const JUEGOS = [
     ideas: [
       "El profesor es el maestro de ceremonias: presenta cada prueba, controla tiempos y música, lleva el marcador y mantiene el suspense.",
       "La batalla final se sortea para que los equipos se mezclen y nadie se quede fuera. Si os gusta más, se puede hacer por cursos o por filas de la clase.",
-      "Si solo tenéis 55 minutos, quedaos con las pruebas 1, 2, 4, 5 y 8."
+      "Si solo tenéis 55 minutos, quedaos con las pruebas 1, 2, 4, 5 y 8.",
+      "<b>Con iPad:</b> el marcador y la ruleta funcionan también en un iPad, por si los lleva un alumno ayudante."
     ],
+    ipad: true,
     herramientas: [
       { texto: "Marcador y cronómetro", url: "herramientas/marcador.html?equipos=2" },
       { texto: "Ruleta de palabras", url: "herramientas/ruleta.html?set=furor" },
@@ -409,11 +411,13 @@ const JUEGOS = [
     ],
     ideas: [
       "Quien sale al frente es el único que mira la pantalla: el resto del equipo, de espaldas a ella.",
-      "Hay un mazo para ESO y otro para Bachillerato, con referencias al cole y a la Navidad. Se pueden imprimir."
+      "Hay un mazo para ESO y otro para Bachillerato, con referencias al cole y a la Navidad. Se pueden imprimir.",
+      "<b>Con iPad:</b> quien sale a explicar abre las tarjetas en su iPad y su equipo no ve la pantalla. Así no hace falta proyector y cada grupo puede jugar a su ritmo (pon «Equipos: 1» para que cada iPad lleve su propia cuenta)."
     ],
+    ipad: true,
     herramientas: [
-      { texto: "Tarjetas ESO", url: "herramientas/tarjetas.html?mazo=eso" },
-      { texto: "Tarjetas CCFF y Bach", url: "herramientas/tarjetas.html?mazo=bach" }
+      { texto: "Tarjetas ESO (proyector o iPad)", url: "herramientas/tarjetas.html?mazo=eso" },
+      { texto: "Tarjetas CCFF y Bach (proyector o iPad)", url: "herramientas/tarjetas.html?mazo=bach" }
     ],
     autoria: "Propuesta de Pepa"
   },
@@ -435,9 +439,14 @@ const JUEGOS = [
     ],
     ideas: [
       "El profesor también juega: que le pidan firmar alguna casilla.",
-      "La web tiene un cartón navideño. El cartón original de 1.º Bach está en la carpeta de la fiesta."
+      "La web tiene un cartón navideño. El cartón original de 1.º Bach está en la carpeta de la fiesta.",
+      "<b>Con iPad:</b> cada alumno abre el cartón en su iPad, escribe su nombre y, al tocar una casilla, apunta quién la cumple. El iPad no deja firmar el propio cartón ni repetir persona, y avisa cuando hay ¡Línea! o ¡Bingo!."
     ],
-    herramientas: [{ texto: "Cartón para imprimir", url: "imprimir/bingo-humano.html" }],
+    herramientas: [
+      { texto: "📱 Jugar en el iPad", url: "herramientas/bingo-humano.html" },
+      { texto: "Cartón para imprimir", url: "imprimir/bingo-humano.html" }
+    ],
+    ipad: true,
     autoria: "Propuesta del profesorado (Bachillerato)"
   },
   {
@@ -462,9 +471,12 @@ const JUEGOS = [
     ],
     ideas: [
       "Las soluciones están al final del archivo de sobres (hoja para el profesor).",
-      "Con ESO, dad una pista por prueba si un equipo se atasca más de 5 minutos."
+      "Con ESO, dad una pista por prueba si un equipo se atasca más de 5 minutos.",
+      "<b>Con iPad:</b> cada equipo abre el escape room en un iPad, escribe su nombre y va resolviendo los sobres en pantalla: las respuestas forman la clave y el candado se abre solo. Al final sale el tiempo total, para saber qué equipo ha ganado. Las obras se abren con un botón."
     ],
+    ipad: true,
     herramientas: [
+      { texto: "📱 Jugar en el iPad", url: "herramientas/escape.html" },
       { texto: "Sobres para imprimir", url: "imprimir/escape-sobres.html" },
       { texto: "Candado para el proyector", url: "herramientas/candado.html" }
     ],
@@ -557,7 +569,9 @@ const HERRAMIENTAS = [
   { titulo: "Bingo de Navidad", texto: "Saca dibujos en el proyector e imprime cartones.", url: "herramientas/bingo.html", icono: "🎄" },
   { titulo: "Concurso de preguntas", texto: "Sobre la Navidad, el belén y la casa salesiana.", url: "herramientas/quiz.html", icono: "❓" },
   { titulo: "¿Qué falta en el belén?", texto: "Juego de memoria para Infantil.", url: "herramientas/escondido.html", icono: "👀" },
-  { titulo: "Candado del escape room", texto: "Comprueba las claves de los equipos.", url: "herramientas/candado.html", icono: "🔒" }
+  { titulo: "Candado del escape room", texto: "Comprueba las claves de los equipos.", url: "herramientas/candado.html", icono: "🔒" },
+  { titulo: "Escape room en el iPad", texto: "Cada equipo resuelve los sobres en su iPad.", url: "herramientas/escape.html", icono: "📱" },
+  { titulo: "Bingo humano en el iPad", texto: "El cartón «Busca a alguien que…» en el iPad de cada alumno.", url: "herramientas/bingo-humano.html", icono: "✍️" }
 ];
 
 /* Listas de Spotify del reproductor. Para cambiar una lista, copia el enlace

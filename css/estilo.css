@@ -160,3 +160,6 @@ dialog.ficha::backdrop{background:rgba(8,30,23,.6)}
 .pie p{margin:0;color:#cfe2d8;font-size:.93rem;max-width:40em}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cabecera .contenedor{padding-top:max(40px,calc(env(safe-area-inset-top) + 28px))}
+.ipad{display:inline-flex;align-items:center;gap:4px;background:#e4f0fb;color:#2d5aa0}

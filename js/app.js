@@ -6,8 +6,8 @@
   const INTROS = {
     infantil: "Juegos cortos, con mucho movimiento y los cinco sentidos. Pensados para hacer en asamblea o en el patio.",
     primaria: "Concursos por equipos, música y manualidades. Casi todos sirven de 1.º a 6.º con pequeños cambios.",
-    eso: "Música, retos por equipos y algún momento para mirar dentro. Muchas son propuestas del propio profesorado.",
-    bach: "Dinámicas para reír juntos, conocerse mejor y parar un momento a mitad de curso."
+    eso: "Música, retos por equipos y algún momento para mirar dentro. Los juegos con 📱 se pueden jugar desde el iPad de cada alumno.",
+    bach: "Dinámicas para reír juntos, conocerse mejor y parar un momento a mitad de curso. Los juegos con 📱 se pueden jugar desde el iPad de cada alumno."
   };
 
   let etapa = "infantil";
@@ -79,6 +79,7 @@
           <span class="meta">
             <span class="chip tipo">${esc(TIPOS[j.tipo])}</span>
             <span class="chip">⏱ ${esc(j.tiempo)}</span>
+            ${j.ipad ? '<span class="chip ipad">📱 iPad</span>' : ""}
             ${j.autoria ? '<span class="chip propuesta">Del profesorado</span>' : ""}
           </span>
         </span>`;

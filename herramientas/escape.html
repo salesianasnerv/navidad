@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:image" content="https://navidad-nervion.vercel.app/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>Escape room en el iPad · Juegos de Navidad</title>
+<style>
+main{max-width:900px;display:grid;gap:16px}
+.pasos{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.paso{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:1.2rem;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.25)}
+.paso.hecho{background:var(--oro);color:var(--abeto);border-color:var(--oro)}
+.paso.actual{border-color:var(--oro);box-shadow:0 0 0 5px rgba(233,180,76,.25)}
+.crono{text-align:center;font-weight:800;color:var(--oro-claro)}
+.sobre h2{font-family:var(--f-titulo);color:var(--abeto);font-size:clamp(1.4rem,4vw,2rem);margin:4px 0 8px;line-height:1.15}
+.sobre .et{display:inline-block;background:var(--rojo);color:#fff;font-weight:800;border-radius:999px;padding:3px 12px;font-size:.9rem}
+.sobre p.intro{color:var(--suave);margin:0 0 12px;font-size:1.05rem}
+.obra{display:inline-flex;gap:6px;align-items:center;background:#eef5f1;color:var(--abeto);font-weight:800;border-radius:12px;padding:8px 12px;text-decoration:none;margin-bottom:12px}
+.q{margin:16px 0}
+.q b{display:block;font-size:1.08rem;margin-bottom:8px}
+.ops{display:grid;gap:8px}
+.op{display:flex;gap:10px;align-items:center;text-align:left;border:3px solid #eadcc0;background:#fff;border-radius:16px;padding:10px 12px;font-size:1.02rem;color:var(--tinta)}
+.op i{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--abeto);display:grid;place-items:center;font-style:normal;font-family:var(--f-titulo);font-weight:700}
+.op.sel{border-color:var(--abeto);background:#e6f2ec}
+.op.sel i{background:var(--abeto);color:#fff}
+.op .n{margin-left:auto;font-family:var(--f-titulo);font-weight:700;font-size:1.3rem;color:var(--rojo);min-width:1.4em;text-align:right}
+.clave{display:flex;gap:6px;justify-content:center;margin:18px 0 10px;flex-wrap:wrap}
+.clave span{width:44px;height:52px;border:3px solid var(--abeto);border-radius:10px;display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:1.6rem;color:var(--abeto);background:#fff}
+.abrir{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.msg{text-align:center;font-weight:800;min-height:1.5em;margin-top:10px}
+.msg.ko{color:var(--rojo)}.msg.ok{color:#1f6b52}
+.inicio input{width:100%;font:inherit;font-size:1.2rem;padding:12px;border-radius:14px;border:3px solid var(--abeto);margin:10px 0 14px}
+.mision{font-size:1.1rem;line-height:1.6}
+.cand{font-size:3.4rem;text-align:center;line-height:1}
+.cand.abre{animation:abre .8s}
+@keyframes abre{30%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.15)}}
+.cand.error{animation:no .5s}
+@keyframes no{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.final{text-align:center}
+.final .grande{font-size:5rem}
+.final .tiempo{font-family:var(--f-titulo);font-size:2.4rem;color:var(--rojo)}
+</style>
+</head>
+<body data-titulo="Escape room: el misterio de la Inmaculada" data-volver="../index.html#eso/escape">
+<main>
+  <div class="pasos" id="pasos"></div>
+  <div class="crono" id="crono"></div>
+  <section class="panel" id="caja" aria-live="polite"></section>
+</main>
+<script src="../js/escape.js"></script>
+<script src="comun.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const P = ESCAPE.pruebas, K = "navidad-escape-ipad";
+let st = leer(K, { equipo: "", paso: -1, inicio: 0, fin: 0, resp: {} });
+const busca = q => "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q);
+const fmt = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + " min " + String(s % 60).padStart(2, "0") + " s"; };
+function g() { guardar(K, st); }
+function pasos() {
+  $("pasos").innerHTML = P.map((_, i) => `<div class="paso ${i < st.paso || st.paso >= P.length ? "hecho" : i === st.paso ? "actual" : ""}">${i < st.paso || st.paso >= P.length ? "✓" : i + 1}</div>`).join("");
+}
+setInterval(() => { if (st.paso >= 0 && st.paso < P.length) $("crono").textContent = "⏱ " + fmt(Date.now() - st.inicio); }, 1000);
+function pintar() {
+  pasos();
+  const c = $("caja");
+  if (st.paso < 0) {
+    $("crono").textContent = "";
+    c.className = "panel inicio";
+    c.innerHTML = `<div class="cand">📜</div><p class="mision">${ESCAPE.mision}</p>
+      <label for="eq"><b>Nombre del equipo</b></label><input id="eq" autocomplete="off" value="${st.equipo.replace(/"/g, "&quot;")}" placeholder="Por ejemplo: Los de la luna">
+      <div class="abrir"><button class="boton" type="button" id="go">Aceptamos la misión →</button></div>`;
+    $("go").addEventListener("click", () => { st.equipo = $("eq").value.trim() || "Equipo sin nombre"; st.paso = 0; st.inicio = Date.now(); st.resp = {}; g(); pintar(); });
+    return;
+  }
+  if (st.paso >= P.length) {
+    $("crono").textContent = "";
+    c.className = "panel final";
+    c.innerHTML = `<div class="grande">📜</div><h2 style="font-family:var(--f-titulo);color:var(--abeto)">¡Documento recuperado, ${st.equipo.replace(/</g, "&lt;")}!</h2>
+      <p>Tiempo total:</p><div class="tiempo">${fmt(st.fin - st.inicio)}</div><p style="font-size:1.1rem">${ESCAPE.final}</p>
+      <p><b>Para pensar:</b> ${ESCAPE.cierre}</p><button class="boton claro" style="color:var(--tinta);background:#efe3c9" type="button" id="otra">Empezar otra partida</button>`;
+    $("otra").addEventListener("click", () => { if (confirm("¿Borrar esta partida y empezar de cero?")) { st = { equipo: "", paso: -1, inicio: 0, fin: 0, resp: {} }; g(); pintar(); } });
+    return;
+  }
+  const p = P[st.paso], r = st.resp[st.paso] || (st.resp[st.paso] = p.preguntas ? Array(p.preguntas.length).fill(null) : []);
+  c.className = "panel sobre";
+  let h = `<span class="et">Sobre ${st.paso + 1} de ${P.length}</span><h2>${p.titulo}</h2><p class="intro">${p.intro}</p>`;
+  if (p.obra != null) h += `<a class="obra" href="${busca(ESCAPE.obras[p.obra].q)}" target="_blank" rel="noopener">🖼 Ver la obra: ${ESCAPE.obras[p.obra].t}</a>`;
+  if (p.preguntas) {
+    h += p.preguntas.map(([q, ops], k) => `<div class="q"><b>${k + 1}. ${q}</b><div class="ops">${ops.map(([l, t]) => `<button type="button" class="op${r[k] === l ? " sel" : ""}" data-k="${k}" data-l="${l}"><i>${l}</i><span>${t}</span></button>`).join("")}</div></div>`).join("");
+  } else {
+    h += `<p><b>Tocad los hechos en orden, del más antiguo al más reciente.</b> Si os equivocáis, tocad otra vez para quitarlo.</p><div class="ops">` +
+      p.ordenar.map(([l, t], k) => { const pos = r.indexOf(k); return `<button type="button" class="op${pos >= 0 ? " sel" : ""}" data-o="${k}"><i>${l}</i><span>${t}</span><span class="n">${pos >= 0 ? pos + 1 : ""}</span></button>`; }).join("") + `</div>`;
+  }
+  const codigo = p.preguntas ? r.map(x => x || "") : r.map(k => p.ordenar[k][0]);
+  h += `<div class="cand" id="cand">🔒</div><div class="clave">${Array.from({ length: p.clave.length }, (_, k) => `<span>${codigo[k] || ""}</span>`).join("")}</div>
+    <div class="abrir"><button class="boton" type="button" id="abrir">Abrir el candado</button><button class="boton claro" style="color:var(--tinta);background:#efe3c9" type="button" id="pista">Pista</button></div><div class="msg" id="msg"></div>`;
+  c.innerHTML = h;
+  c.querySelectorAll(".op[data-k]").forEach(b => b.addEventListener("click", () => { r[+b.dataset.k] = b.dataset.l; g(); pintar(); }));
+  c.querySelectorAll(".op[data-o]").forEach(b => b.addEventListener("click", () => { const k = +b.dataset.o, i = r.indexOf(k); if (i >= 0) r.splice(i, 1); else r.push(k); g(); pintar(); }));
+  $("pista").addEventListener("click", () => { $("msg").className = "msg"; $("msg").textContent = "Pista: " + p.pista; });
+  $("abrir").addEventListener("click", () => {
+    const cd = $("cand");
+    if (codigo.join("") === p.clave) {
+      cd.textContent = "🔓"; cd.classList.add("abre"); campanita();
+      $("msg").className = "msg ok"; $("msg").textContent = st.paso + 1 < P.length ? "¡Correcto! Se abre el siguiente sobre…" : "¡Último candado abierto!";
+      setTimeout(() => { st.paso++; if (st.paso >= P.length) st.fin = Date.now(); g(); pintar(); scrollTo({ top: 0, behavior: "smooth" }); }, 1800);
+    } else {
+      cd.classList.remove("error"); void cd.offsetWidth; cd.classList.add("error"); pitido(1);
+      $("msg").className = "msg ko";
+      $("msg").textContent = codigo.filter(Boolean).length < p.clave.length ? "Os falta alguna respuesta." : "El candado no se abre. Revisad las respuestas.";
+    }
+  });
+}
+pintar();
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});</script>
+</body>
+</html>

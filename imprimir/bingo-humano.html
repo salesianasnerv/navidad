@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:image" content="https://navidad-nervion.vercel.app/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="imprimir.css">
@@ -32,27 +38,12 @@
   <div class="g" id="g"></div>
   <div class="pie"><span>¡Línea! · ¡Bingo! · Escuelas Salesianas María Auxiliadora · Nervión</span><img src="../img/logo-blanco.png" alt="Salesianas Nervión"></div>
 </section>
+<script src="../js/bingo-humano.js"></script>
 <script>
-const C = [
-  ["🎄", "Ha montado el belén o el árbol en casa este año"],
-  ["🥁", "Sabe tocar la zambomba o la pandereta"],
-  ["🎬", "Ha visto «Solo en casa» más de tres veces"],
-  ["🍬", "Prefiere el turrón blando al duro"],
-  ["🐑", "Alguna vez hizo de pastor o pastora en una función de Navidad"],
-  ["👑", "Nunca ha probado el roscón de Reyes"],
-  ["🎶", "Se sabe entera la letra de un villancico (¡que lo demuestre!)"],
-  ["❄️", "Ha visto nevar de verdad"],
-  ["🚗", "Viaja fuera de Sevilla estas Navidades"],
-  ["🧶", "Tiene un jersey navideño"],
-  ["✨", "Ha ido ya a ver el alumbrado de Navidad"],
-  ["🌍", "Sabe decir «Feliz Navidad» en tres idiomas"],
-  ["🤝", "Ha participado en una campaña solidaria"],
-  ["🎁", "Le encanta envolver regalos"],
-  ["🍇", "Se ha atragantado alguna vez con las uvas"],
-  ["💌", "Tiene una tradición familiar curiosa en Navidad (¡que te la cuente!)"]
-];
+const C = CASILLAS_BH;
 const b = C.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
 document.getElementById("g").innerHTML = b.map(([e, t]) => `<div class="c"><span><em>${e}</em><br>${t}</span><span class="f">Firma:</span></div>`).join("");
 </script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});</script>
 </body>
 </html>

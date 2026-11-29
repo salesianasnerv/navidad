@@ -28,3 +28,5 @@ main{flex:1;width:100%;max-width:1300px;margin:0 auto;padding:10px max(16px,env(
 .luces{height:14px;background:radial-gradient(circle,#ff5a5f 4px,transparent 5px) 0 50%/48px 14px repeat-x,radial-gradient(circle,#ffd166 4px,transparent 5px) 16px 50%/48px 14px repeat-x,radial-gradient(circle,#06d6a0 4px,transparent 5px) 32px 50%/48px 14px repeat-x;opacity:.9}
 @media print{body{background:#fff;color:#000}.barra,.no-imprimir,.luces{display:none!important}}
 main>*{min-width:0}
+button,a,input,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.barra{padding-top:max(12px,env(safe-area-inset-top))}
