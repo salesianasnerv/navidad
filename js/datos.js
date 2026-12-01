@@ -548,15 +548,113 @@ const JUEGOS = [
       "¿Qué te gustaría que una persona importante para ti supiera?"
     ],
     autoria: "Propuesta de Pepa"
+  },
+  /* ------------------------------------------------ AÑADIDOS 1 DIC 2026 */
+  {
+    id: "dos-verdades",
+    icono: "🤥",
+    titulo: "Dos verdades y una mentira",
+    etapas: ["primaria", "eso", "bach"],
+    tipo: "ingenio",
+    tiempo: "15 a 30 min",
+    grupos: "Toda la clase",
+    material: "Nada. Si queréis, el proyector para sortear turnos y sacar temas.",
+    resumen: "Cada uno cuenta tres cosas de sus Navidades o sus regalos: dos son verdad y una es inventada. La clase vota cuál es la mentira.",
+    pasos: [
+      "Por turnos, cada alumno dice <b>tres cosas</b> sobre sus Navidades pasadas o sus regalos: dos reales y una inventada.",
+      "La clase <b>levanta la mano</b> para votar cuál cree que es la mentira: «¿Quién cree que es la primera? ¿Y la segunda?…».",
+      "El alumno descubre cuál era la mentira. Si ha engañado a la mayoría, se lleva un aplauso.",
+      "Pasa al siguiente. Es muy rápido y salen anécdotas muy graciosas."
+    ],
+    ideas: [
+      "Con «Siguiente alumno» la pantalla sortea un número de lista sin repetir, para que nadie se escape.",
+      "Si alguien se queda en blanco, «Tema sorpresa» le da una idea: el peor regalo, una cena de Nochebuena, lo que encontró en el roscón…",
+      "La mentira funciona mejor si es creíble y alguna verdad parece mentira.",
+      "Dad un minuto para pensar antes de empezar (hay reloj en la herramienta)."
+    ],
+    etapaNota: {
+      primaria: "En 1.º y 2.º, mejor solo dos frases: una verdad y una mentira. Que lo piensen con calma y se lo digan antes al oído al profe.",
+      eso: "<b>Con iPad:</b> cada alumno escribe sus tres frases en «Mis tres frases», pulsa «Mezclar» para que la mentira no salga siempre en el mismo sitio y las lee desde su iPad.",
+      bach: "<b>Con iPad:</b> cada alumno escribe sus tres frases en «Mis tres frases», pulsa «Mezclar» y las lee desde su iPad. Al final, «Descubrir la mentira» la marca en rojo."
+    },
+    ipad: true,
+    herramientas: [
+      { texto: "Sorteo de turnos y temas", url: "herramientas/dos-verdades.html" },
+      { texto: "Mis tres frases (iPad)", url: "herramientas/dos-verdades.html?modo=ipad" }
+    ]
+  },
+  {
+    id: "stop",
+    icono: "✋",
+    titulo: "¡Stop! navideño",
+    etapas: ["primaria", "eso", "bach"],
+    tipo: "ingenio",
+    tiempo: "20 a 30 min",
+    grupos: "Individual (o por parejas)",
+    material: "Un folio y un lápiz por alumno (hay tabla para imprimir). El proyector para sacar la letra y ver el reloj.",
+    resumen: "El «Alto el lápiz» de toda la vida con categorías de Navidad: personaje, comida o dulce, canción, regalo y adorno. Un minuto por letra.",
+    pasos: [
+      "Cada uno dibuja en un folio una tabla con las categorías: <b>Personaje, Comida o dulce, Canción, Regalo, Adorno</b> (o usa la tabla impresa).",
+      "Alguien dice el abecedario en silencio hasta que otro grita «¡Stop!». En la pantalla: pulsad «Abecedario», las letras corren, y al gritar «¡Stop!» se pulsa el botón.",
+      "Con la letra que ha salido, hay <b>1 minuto</b> para rellenar todas las casillas con palabras que empiecen por esa letra.",
+      "Cuando suena el reloj: ¡lápices arriba! Se corrige en voz alta: <b>10 puntos</b> si nadie más la ha puesto, <b>5</b> si se repite y <b>0</b> si está vacía.",
+      "Otra letra y otra ronda. Gana quien más puntos sume al final."
+    ],
+    ideas: [
+      "La pantalla no saca letras difíciles (K, Ñ, W, X, Y, Z) y recuerda las que ya han salido para no repetirlas.",
+      "Ejemplos con la C: Camello · Castañas · Campana sobre campana · Cuento · Corona.",
+      "Si hay dudas, la clase vota si una respuesta vale."
+    ],
+    etapaNota: {
+      primaria: "Mejor desde 2.º. En los primeros cursos, tres categorías (Personaje, Comida, Adorno) y 2 minutos por letra. Se puede jugar por parejas.",
+      eso: "<b>Con iPad:</b> en «Mi tabla en el iPad» cada alumno escribe la letra que sale en el proyector y rellena la tabla con su propio minuto. Después marca sus puntos y lleva la cuenta de las rondas.",
+      bach: "<b>Con iPad:</b> en «Mi tabla en el iPad» cada alumno rellena su tabla con su minuto y apunta sus puntos. Podéis añadir de viva voz una categoría difícil: «Película de Navidad»."
+    },
+    ipad: true,
+    herramientas: [
+      { texto: "Letra y reloj para el proyector", url: "herramientas/stop.html" },
+      { texto: "Mi tabla en el iPad", url: "herramientas/stop.html?modo=ipad" },
+      { texto: "Tabla para imprimir", url: "imprimir/stop.html" }
+    ]
+  },
+  {
+    id: "pictionary",
+    icono: "🎨",
+    titulo: "Pictionary navideño por equipos",
+    etapas: ["primaria", "eso", "bach"],
+    tipo: "equipo",
+    tiempo: "25 a 40 min",
+    grupos: "Dos grandes equipos",
+    material: "La pizarra de la clase (dividida en dos mitades) y tizas o rotuladores. El portátil del profe o un móvil para las tarjetas y el reloj.",
+    resumen: "Un dibujante de cada equipo sale a la vez a la pizarra y dibuja la misma tarjeta: una película, canción o personaje de Navidad. Gana el punto el primer equipo que lo adivina.",
+    pasos: [
+      "Dividid la clase en <b>dos grandes equipos</b> y la pizarra en dos mitades, una para cada uno.",
+      "Sale un representante de cada equipo <b>a la vez</b>. Los dos leen la misma tarjeta: en la pantalla se mantiene pulsado «Ver» y solo miran ellos dos.",
+      "La clase sí puede saber la categoría (película, canción, personaje, comida o cosa de Navidad), que se queda a la vista.",
+      "Pulsad «¡A dibujar!»: tienen minuto y medio para dibujarla <b>sin hablar ni escribir letras ni números</b>.",
+      "El primer equipo que la adivina gana el punto. Salen dos dibujantes nuevos con otra tarjeta."
+    ],
+    ideas: [
+      "Ejemplos de tarjetas: <i>Solo en casa</i>, <i>El Grinch</i>, <i>Roscón de Reyes</i>, «Los peces en el río», Rey Baltasar…",
+      "Si proyectáis desde el portátil, la tarjeta solo se ve mientras se mantiene pulsado el botón «Ver». También se puede abrir esta página en el móvil del profe y enseñárselo a los dos dibujantes.",
+      "Las tarjetas se pueden imprimir y recortar para jugar sin pantalla.",
+      "Hay dos mazos: uno para Primaria y otro para ESO, CCFF y Bach."
+    ],
+    etapaNota: {
+      primaria: "Usad el mazo de Primaria y 2 minutos por tarjeta. En 1.º y 2.º, cosas de Navidad y personajes, mejor que películas y canciones."
+    },
+    herramientas: [
+      { texto: "Tarjetas, reloj y marcador", url: "herramientas/pictionary.html?mazo=primaria" }
+    ]
   }
 ];
 
 /* Orden en que aparecen los juegos en cada etapa (los que no estén, van al final). */
 const ORDEN = {
   infantil: ["estatuas", "escondido", "bingo", "caja-sentidos", "cuento-motor", "estrellas-perdidas", "adornos", "web-angelito"],
-  primaria: ["quiz", "bingo", "mini-furor", "mimica", "estatuas", "arbol", "christmas", "amigo", "adornos", "web-angelito"],
-  eso: ["furor", "timesup", "bingo-humano", "escape", "tarro", "arbol", "christmas", "amigo", "adornos"],
-  bach: ["timesup", "bingo-humano", "tarro", "viaje", "carta", "escape", "furor", "arbol", "christmas", "amigo", "adornos"]
+  primaria: ["quiz", "bingo", "mini-furor", "pictionary", "stop", "mimica", "dos-verdades", "estatuas", "arbol", "christmas", "amigo", "adornos", "web-angelito"],
+  eso: ["furor", "timesup", "pictionary", "stop", "bingo-humano", "dos-verdades", "escape", "tarro", "arbol", "christmas", "amigo", "adornos"],
+  bach: ["timesup", "dos-verdades", "bingo-humano", "stop", "pictionary", "tarro", "viaje", "carta", "escape", "furor", "arbol", "christmas", "amigo", "adornos"]
 };
 
 const HERRAMIENTAS = [

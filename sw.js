@@ -1,7 +1,7 @@
 /* Service worker de Juegos de Navidad.
    Sube el número de VERSION cada vez que cambies la web, para que los móviles y ordenadores descarguen lo nuevo.
    Guarda toda la web para que funcione sin conexión (útil en clase si falla la wifi). */
-const VERSION = 'navidad-v3';
+const VERSION = 'navidad-v4';
 const BASICO = [
   './',
   'css/estilo.css',
@@ -11,13 +11,16 @@ const BASICO = [
   'herramientas/bingo.html',
   'herramientas/candado.html',
   'herramientas/comun.js',
+  'herramientas/dos-verdades.html',
   'herramientas/escape.html',
   'herramientas/escondido.html',
   'herramientas/furor.html',
   'herramientas/herr.css',
   'herramientas/marcador.html',
+  'herramientas/pictionary.html',
   'herramientas/quiz.html',
   'herramientas/ruleta.html',
+  'herramientas/stop.html',
   'herramientas/tarjetas.html',
   'icons/apple-touch-icon.png',
   'icons/icon-16.png',
@@ -30,6 +33,7 @@ const BASICO = [
   'imprimir/escape-sobres.html',
   'imprimir/estrellas.html',
   'imprimir/imprimir.css',
+  'imprimir/stop.html',
   'index.html',
   'js/app.js',
   'js/bingo-humano.js',

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:image" content="https://navidad-nervion.vercel.app/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>Dos verdades y una mentira · Juegos de Navidad</title>
+<style>
+main{display:grid;gap:18px;align-content:start}
+.modos{display:flex;flex-wrap:wrap;gap:8px}
+.modos button{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--papel);border-radius:999px;padding:8px 16px;font-weight:800}
+.modos button.on{background:var(--oro);color:var(--abeto);border-color:var(--oro)}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:stretch}
+@media (max-width:900px){.escena{grid-template-columns:minmax(0,1fr)}}
+.carta{min-height:min(52vh,420px);display:grid;place-items:center;text-align:center;background:var(--papel);color:var(--tinta);border-radius:32px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.4);border:10px solid #fff;outline:3px dashed var(--oro);outline-offset:-22px}
+.carta .et{font-family:var(--f-titulo);font-weight:700;font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--rojo)}
+.carta .num{font-family:var(--f-titulo);font-weight:700;font-size:clamp(6rem,20vw,13rem);line-height:.95;color:var(--abeto)}
+.carta .tema{font-family:var(--f-titulo);font-weight:700;font-size:clamp(1.8rem,4.6vw,3.2rem);line-height:1.15;color:var(--abeto);max-width:20ch;margin:0 auto}
+.carta .sale{animation:sale .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes sale{from{transform:scale(.5) rotate(-8deg);opacity:0}}
+.carta .t{font-size:clamp(1rem,2vw,1.35rem);color:var(--suave);font-weight:700;margin-top:10px}
+.lado{display:grid;gap:14px;align-content:start}
+.lado .boton{width:100%}
+.reloj{font-family:var(--f-titulo);font-weight:700;font-size:clamp(3rem,7vw,4.6rem);text-align:center;line-height:1;font-variant-numeric:tabular-nums;color:var(--abeto)}
+.reloj.poco{color:var(--rojo);animation:lat .5s infinite}
+@keyframes lat{50%{transform:scale(1.07)}}
+.cfg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:800;color:var(--tinta)}
+.cfg input{width:80px;padding:6px 10px;border-radius:10px;border:2px solid #e6d6b8;font-weight:800}
+.sal{font-size:.9rem;color:var(--suave);margin-top:6px;overflow-wrap:anywhere}
+/* iPad */
+.mis{display:grid;gap:12px}
+.mis label{display:grid;gap:4px;font-weight:800}
+.mis textarea{font-size:1.15rem;padding:10px;border-radius:12px;border:2px solid #e6d6b8;min-height:64px;resize:vertical;width:100%}
+.mis label.mentira textarea{border-color:#f0b4b7}
+.frases{display:grid;gap:14px;counter-reset:f}
+.frase{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;font-size:clamp(1.2rem,3vw,1.7rem);font-weight:700;color:var(--tinta);border:3px solid transparent;overflow-wrap:anywhere}
+.frase b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--abeto);color:#fff;font-family:var(--f-titulo);font-size:1.6rem}
+.frase.mentira{border-color:var(--rojo);background:#fff0f0}
+.frase.mentira b{background:var(--rojo)}
+.frase.verdad{opacity:.55}
+.oculto{display:none!important}
+</style>
+</head>
+<body data-titulo="Dos verdades y una mentira">
+<main>
+  <div class="modos" role="group" aria-label="Modo">
+    <button type="button" data-modo="proy">📽 Para el proyector</button>
+    <button type="button" data-modo="ipad">📱 Mis tres frases en el iPad</button>
+  </div>
+
+  <section id="m-proy" class="escena">
+    <div class="carta" id="carta" aria-live="polite"><div id="cont">
+      <div class="et">¿A quién le toca?</div>
+      <div class="num">🎄</div>
+      <div class="t">Pulsa «Siguiente alumno» o saca un tema para inspirarse.</div>
+    </div></div>
+    <div class="lado">
+      <div class="panel" style="display:grid;gap:10px">
+        <button class="boton oro" type="button" id="sig">🎲 Siguiente alumno</button>
+        <button class="boton" type="button" id="tema">✨ Tema sorpresa</button>
+        <div class="cfg"><label>Alumnos en clase <input type="number" id="n" min="2" max="40" value="25"></label></div>
+        <div class="sal" id="sal"></div>
+      </div>
+      <div class="panel">
+        <b style="color:var(--tinta)">Tiempo para pensar</b>
+        <div class="reloj" id="reloj">1:00</div>
+        <div class="fila" style="justify-content:center;margin-top:8px"><button class="boton verde" type="button" id="pensar">▶ 1 minuto</button></div>
+      </div>
+      <button class="boton claro" type="button" id="reiniciar">↺ Empezar de nuevo</button>
+    </div>
+  </section>
+
+  <section id="m-ipad" class="panel oculto">
+    <div id="escribir" class="mis">
+      <p style="margin:0">Escribe dos cosas verdaderas y una inventada sobre tus Navidades o tus regalos. Pulsa «Mezclar» y lee las tres en voz alta: la clase vota cuál es la mentira.</p>
+      <label>✅ Verdad <textarea id="v1" placeholder="Una vez me regalaron…"></textarea></label>
+      <label>✅ Verdad <textarea id="v2" placeholder="En Nochebuena siempre…"></textarea></label>
+      <label class="mentira">🤥 Mentira <textarea id="m1" placeholder="Algo que parezca verdad…"></textarea></label>
+      <div class="fila"><button class="boton oro" type="button" id="mezclar">🔀 Mezclar y leer</button></div>
+    </div>
+    <div id="leer" class="oculto" style="display:grid;gap:14px">
+      <div class="frases" id="frases"></div>
+      <div class="fila">
+        <button class="boton" type="button" id="revelar">🤥 Descubrir la mentira</button>
+        <button class="boton claro" type="button" id="editar" style="color:var(--abeto);background:#f1e5cd">✏️ Cambiar mis frases</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="comun.js"></script>
+<script>
+const TEMAS = [
+  "El mejor regalo que te han hecho", "Un regalo que no te gustó nada", "Algo que pasó en una cena de Nochebuena",
+  "Un viaje en Navidad", "Lo que pediste a los Reyes de pequeño", "Tu dulce de Navidad favorito y uno que no soportas",
+  "Algo que te pasó en la Cabalgata", "Un villancico que te sabes entero", "Una Nochevieja que recuerdas",
+  "Algo de tu belén o de tu árbol", "Una tradición rara de tu familia", "Lo que hiciste en las últimas vacaciones de Navidad",
+  "Un disfraz o un papel en una función de Navidad", "Un regalo que hiciste tú", "Algo que se rompió o salió mal en Navidad",
+  "Lo que encontraste en el roscón", "Una vez que viste nieve (o no)", "Tu película de Navidad favorita"
+];
+const $ = id => document.getElementById(id);
+let st = leer("dvm", { n: 25, salidos: [] }), temas = barajar(TEMAS), fin = 0, raf = 0;
+$("n").value = st.n;
+function pintarSal() { $("sal").textContent = st.salidos.length ? `Ya han salido: ${st.salidos.join(", ")}` : ""; }
+function carta(et, grande, t, clase) { $("cont").innerHTML = `<div class="et">${et}</div><div class="${clase} sale">${grande}</div><div class="t">${t}</div>`; }
+$("sig").addEventListener("click", () => {
+  st.n = Math.max(2, Math.min(40, +$("n").value || 25));
+  let q = Array.from({ length: st.n }, (_, i) => i + 1).filter(x => !st.salidos.includes(x));
+  if (!q.length) { st.salidos = []; q = Array.from({ length: st.n }, (_, i) => i + 1); }
+  const x = q[Math.floor(Math.random() * q.length)];
+  st.salidos.push(x); guardar("dvm", st); pintarSal(); campanita();
+  carta("Le toca al número de lista", x, q.length > 1 ? "Tres frases: dos verdades y una mentira. ¡Que no se note!" : "¡Último de la clase!", "num");
+});
+$("tema").addEventListener("click", () => { if (!temas.length) temas = barajar(TEMAS); carta("Tema sorpresa", temas.shift(), "Dos verdades y una mentira sobre esto.", "tema"); });
+$("n").addEventListener("change", () => { st.n = +$("n").value || 25; guardar("dvm", st); });
+function verReloj(s) { s = Math.max(0, Math.ceil(s)); $("reloj").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); $("reloj").classList.toggle("poco", raf && s <= 10); }
+$("pensar").addEventListener("click", () => {
+  cancelAnimationFrame(raf); fin = performance.now() + 60000;
+  (function t() { const r = (fin - performance.now()) / 1000; verReloj(r); if (r <= 0) { raf = 0; verReloj(60); pitido(2); return; } raf = requestAnimationFrame(t); })();
+});
+$("reiniciar").addEventListener("click", () => { st.salidos = []; guardar("dvm", st); pintarSal(); cancelAnimationFrame(raf); raf = 0; verReloj(60); carta("¿A quién le toca?", "🎄", "Pulsa «Siguiente alumno» o saca un tema para inspirarse.", "num"); });
+pintarSal();
+
+/* ---------- iPad ---------- */
+let mis = leer("dvm-mis", { v1: "", v2: "", m1: "" }), orden = [];
+["v1", "v2", "m1"].forEach(k => { $(k).value = mis[k]; $(k).addEventListener("input", () => { mis[k] = $(k).value; guardar("dvm-mis", mis); }); });
+$("mezclar").addEventListener("click", () => {
+  const ks = ["v1", "v2", "m1"]; const vacia = ks.find(k => !$(k).value.trim());
+  if (vacia) { $(vacia).focus(); return; }
+  orden = barajar(ks);
+  $("frases").innerHTML = orden.map((k, i) => `<div class="frase" data-k="${k}"><b>${i + 1}</b><span>${$(k).value.trim().replace(/[&<]/g, c => c === "&" ? "&amp;" : "&lt;")}</span></div>`).join("");
+  $("escribir").classList.add("oculto"); $("leer").classList.remove("oculto");
+});
+$("revelar").addEventListener("click", () => { document.querySelectorAll(".frase").forEach(f => f.classList.add(f.dataset.k === "m1" ? "mentira" : "verdad")); campanita(); });
+$("editar").addEventListener("click", () => { $("leer").classList.add("oculto"); $("escribir").classList.remove("oculto"); });
+
+let modo = new URLSearchParams(location.search).get("modo") === "ipad" ? "ipad" : "proy";
+function ponerModo(m) { document.querySelectorAll(".modos button").forEach(b => b.classList.toggle("on", b.dataset.modo === m)); $("m-proy").classList.toggle("oculto", m !== "proy"); $("m-ipad").classList.toggle("oculto", m !== "ipad"); }
+document.querySelectorAll(".modos button").forEach(b => b.addEventListener("click", () => ponerModo(b.dataset.modo)));
+ponerModo(modo);
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});</script>
+</body>
+</html>

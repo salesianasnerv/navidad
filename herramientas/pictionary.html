@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:image" content="https://navidad-nervion.vercel.app/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>Pictionary navideño · Juegos de Navidad</title>
+<style>
+main{display:grid;gap:18px;align-content:start}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.mazos{display:flex;flex-wrap:wrap;gap:8px}
+.mazos button{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--papel);border-radius:999px;padding:7px 14px;font-weight:800}
+.mazos button.on{background:var(--oro);color:var(--abeto);border-color:var(--oro)}
+.quedan{font-weight:800;background:rgba(0,0,0,.2);padding:8px 16px;border-radius:999px}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:stretch}
+@media (max-width:900px){.escena{grid-template-columns:minmax(0,1fr)}}
+.carta{min-height:min(52vh,420px);display:grid;place-items:center;text-align:center;background:var(--papel);color:var(--tinta);border-radius:32px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.4);border:10px solid #fff;outline:3px dashed var(--oro);outline-offset:-22px;user-select:none;-webkit-user-select:none}
+.carta .cat{font-family:var(--f-titulo);font-weight:700;font-size:clamp(1.5rem,3.6vw,2.4rem);color:var(--rojo)}
+.carta .ic{font-size:clamp(3rem,8vw,5rem);line-height:1}
+.carta .pal{font-family:var(--f-titulo);font-weight:700;font-size:clamp(2.4rem,7vw,5.2rem);line-height:1.05;color:var(--abeto);margin-top:8px}
+.carta .pal.tapa{color:#cdbf9f;letter-spacing:.1em}
+.carta .pista{font-size:clamp(1rem,2vw,1.35rem);color:var(--suave);margin-top:12px;font-weight:700}
+.lado{display:grid;gap:14px;align-content:start}
+.reloj{font-family:var(--f-titulo);font-weight:700;font-size:clamp(3.4rem,8vw,5.5rem);text-align:center;line-height:1;font-variant-numeric:tabular-nums;color:var(--abeto)}
+.reloj.poco{color:var(--rojo);animation:lat .5s infinite}
+@keyframes lat{50%{transform:scale(1.07)}}
+.lado .boton{width:100%}
+.ver{touch-action:none}
+.ver.pulsado{background:var(--oro);color:var(--abeto)}
+.equipos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eq{background:var(--papel);color:var(--tinta);border-radius:20px;padding:12px;text-align:center;border-top:10px solid var(--c)}
+.eq input{width:100%;border:0;background:transparent;text-align:center;font-family:var(--f-titulo);font-weight:700;font-size:1.15rem;color:var(--tinta);border-bottom:2px dashed #e6d6b8}
+.eq .n{font-family:var(--f-titulo);font-weight:700;font-size:clamp(3rem,7vw,4.6rem);line-height:1;color:var(--c);margin:6px 0}
+.eq .n.salta{animation:salta .4s}
+@keyframes salta{50%{transform:scale(1.2)}}
+.eq button{border:0;border-radius:12px;padding:10px;font-weight:800;font-size:1.05rem;background:var(--c);color:#fff;width:100%}
+.eq .menos{background:transparent;color:var(--suave);font-size:.9rem;padding:4px;margin-top:4px}
+.cfg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:800}
+.cfg select{padding:6px 10px;border-radius:10px;border:0;font-weight:800}
+.impr{display:none}
+@media print{
+  main{display:none}
+  .impr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;color:#000}
+  .impr div{border:1px dashed #999;height:4.6cm;display:grid;place-items:center;text-align:center;padding:8px;font-family:var(--f-titulo);font-size:19pt;break-inside:avoid}
+  .impr small{display:block;font-family:var(--f-texto);font-size:9pt;color:#555}
+  @page{size:A4;margin:1cm}
+}
+</style>
+</head>
+<body data-titulo="Pictionary navideño">
+<main>
+  <div class="top">
+    <div class="mazos" id="mazos" role="group" aria-label="Mazo"></div>
+    <span class="quedan" id="quedan"></span>
+  </div>
+  <div class="escena">
+    <div class="carta" id="carta" aria-live="polite"><div>
+      <div class="ic" id="ic">🎨</div>
+      <div class="cat" id="cat">¿Preparados?</div>
+      <div class="pal tapa" id="pal">• • • • •</div>
+      <div class="pista" id="pista">Sale un dibujante de cada equipo. Pulsa «Nueva tarjeta».</div>
+    </div></div>
+    <div class="lado">
+      <div class="panel">
+        <div class="reloj" id="reloj">1:30</div>
+        <div style="display:grid;gap:10px;margin-top:12px">
+          <button class="boton oro" type="button" id="nueva">🃏 Nueva tarjeta</button>
+          <button class="boton claro ver" type="button" id="ver" style="color:var(--abeto);background:#f1e5cd" disabled>👁 Mantén pulsado para ver</button>
+          <button class="boton" type="button" id="go" disabled>▶ ¡A dibujar!</button>
+        </div>
+      </div>
+      <div class="equipos" id="equipos"></div>
+      <button class="boton claro" type="button" id="nadie" disabled>Nadie la acierta →</button>
+      <div class="cfg">
+        <label>Tiempo <select id="seg"><option value="60">1 minuto</option><option value="90" selected>1 min y medio</option><option value="120">2 minutos</option></select></label>
+      </div>
+      <div class="fila">
+        <button class="boton claro" type="button" id="reiniciar">↺ Reiniciar</button>
+        <button class="boton claro" type="button" onclick="print()">🖨 Imprimir tarjetas</button>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="impr" id="impr"></div>
+<script src="comun.js"></script>
+<script>
+const CAT = { peli: ["🎬", "Película"], cancion: ["🎵", "Canción"], perso: ["🧑", "Personaje"], comida: ["🍪", "Comida"], cosa: ["🎁", "Cosa de Navidad"] };
+const MAZOS = {
+  primaria: { n: "Primaria", l: [
+    ["peli", "El Grinch"], ["peli", "Frozen"], ["peli", "Solo en casa"], ["peli", "Polar Express"], ["peli", "Pesadilla antes de Navidad"],
+    ["cancion", "Los peces en el río"], ["cancion", "Campana sobre campana"], ["cancion", "El tamborilero"], ["cancion", "Hacia Belén va una burra"], ["cancion", "Noche de paz"], ["cancion", "Jingle Bells"],
+    ["perso", "Papá Noel"], ["perso", "Rey Melchor"], ["perso", "Pastor"], ["perso", "Ángel"], ["perso", "Muñeco de nieve"], ["perso", "Reno Rodolfo"], ["perso", "Elfo"], ["perso", "La Virgen María"], ["perso", "San José"],
+    ["comida", "Roscón de Reyes"], ["comida", "Turrón"], ["comida", "Polvorón"], ["comida", "Uvas"], ["comida", "Castañas asadas"], ["comida", "Galletas de jengibre"], ["comida", "Chocolate caliente"],
+    ["cosa", "Árbol de Navidad"], ["cosa", "Estrella de Belén"], ["cosa", "Regalo"], ["cosa", "Calcetín"], ["cosa", "Trineo"], ["cosa", "Campana"], ["cosa", "Zambomba"], ["cosa", "Belén"], ["cosa", "Bola de Navidad"], ["cosa", "Vela"], ["cosa", "Camello"]
+  ] },
+  mayores: { n: "ESO, CCFF y Bach", l: [
+    ["peli", "Solo en casa"], ["peli", "El Grinch"], ["peli", "Love Actually"], ["peli", "Cuento de Navidad"], ["peli", "Elf"], ["peli", "Klaus"], ["peli", "Pesadilla antes de Navidad"], ["peli", "Polar Express"], ["peli", "Frozen"], ["peli", "Mi pobre angelito"],
+    ["cancion", "All I Want for Christmas Is You"], ["cancion", "Last Christmas"], ["cancion", "Los peces en el río"], ["cancion", "El tamborilero"], ["cancion", "Rockin' Around the Christmas Tree"], ["cancion", "Feliz Navidad"], ["cancion", "Noche de paz"], ["cancion", "Campanadas de Nochevieja"],
+    ["perso", "Scrooge"], ["perso", "Rey Baltasar"], ["perso", "Rodolfo el reno"], ["perso", "Cascanueces"], ["perso", "Papá Noel en chimenea"], ["perso", "Pastorcillo con ovejas"], ["perso", "Elfo de Papá Noel"],
+    ["comida", "Roscón de Reyes"], ["comida", "Turrón duro"], ["comida", "Mantecados"], ["comida", "Las uvas de Nochevieja"], ["comida", "Carbón dulce"], ["comida", "Cena de Nochebuena"],
+    ["cosa", "Lotería de Navidad"], ["cosa", "Amigo invisible"], ["cosa", "Cabalgata de Reyes"], ["cosa", "Jersey navideño feo"], ["cosa", "Muérdago"], ["cosa", "Pista de hielo"], ["cosa", "Belén viviente"], ["cosa", "Alumbrado de Navidad"], ["cosa", "Calcetín en la chimenea"]
+  ] }
+};
+const $ = id => document.getElementById(id);
+let mazo = new URLSearchParams(location.search).get("mazo"); if (!MAZOS[mazo]) mazo = "primaria";
+let quedan, actual = null, fin = 0, raf = 0, enJuego = false;
+let eq = leer("pictionary-eq", [{ n: "Equipo rojo", p: 0, c: "#b8282f" }, { n: "Equipo verde", p: 0, c: "#1f6b52" }]);
+
+function pintarEq() {
+  $("equipos").innerHTML = eq.map((e, i) => `<div class="eq" style="--c:${e.c}"><input value="${e.n.replace(/"/g, "&quot;")}" aria-label="Nombre del equipo" data-i="${i}"><div class="n" id="n${i}">${e.p}</div><button type="button" data-i="${i}" class="punto">✓ Punto</button><button type="button" data-i="${i}" class="menos">− quitar uno</button></div>`).join("");
+  document.querySelectorAll(".eq input").forEach(x => x.addEventListener("input", () => { eq[+x.dataset.i].n = x.value; guardar("pictionary-eq", eq); }));
+  document.querySelectorAll(".eq .punto").forEach(b => b.addEventListener("click", () => punto(+b.dataset.i)));
+  document.querySelectorAll(".eq .menos").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.i; eq[i].p = Math.max(0, eq[i].p - 1); guardar("pictionary-eq", eq); pintarEq(); }));
+}
+function verReloj(s) { s = Math.max(0, Math.ceil(s)); $("reloj").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); $("reloj").classList.toggle("poco", enJuego && s <= 10); }
+function contar() { $("quedan").textContent = `Quedan ${quedan.length} tarjetas`; }
+function tapar() { $("pal").textContent = "• • • • •"; $("pal").classList.add("tapa"); }
+function mostrar() { if (actual) { $("pal").textContent = actual[1]; $("pal").classList.remove("tapa"); } }
+function barajarMazo() { quedan = barajar(MAZOS[mazo].l); contar(); }
+function nueva() {
+  parar(); if (!quedan.length) barajarMazo();
+  actual = quedan.shift(); contar();
+  const [ic, nombre] = CAT[actual[0]];
+  $("ic").textContent = ic; $("cat").textContent = nombre; tapar();
+  $("pista").textContent = "Los dos dibujantes mantienen pulsado «Ver» (el resto, sin mirar). Luego, «¡A dibujar!».";
+  $("ver").disabled = $("go").disabled = false; $("nadie").disabled = false;
+}
+function parar() { enJuego = false; cancelAnimationFrame(raf); verReloj(+$("seg").value); }
+function tic() { const r = (fin - performance.now()) / 1000; verReloj(r); if (r <= 0) { enJuego = false; pitido(3); $("pista").textContent = "¡Tiempo! Nadie lo ha acertado: pulsa «Nadie la acierta» o da el punto."; return; } raf = requestAnimationFrame(tic); }
+function punto(i) {
+  eq[i].p++; guardar("pictionary-eq", eq); pintarEq();
+  const n = $("n" + i); n.classList.add("salta"); campanita();
+  if (actual) { mostrar(); $("pista").textContent = `¡Punto para ${eq[i].n}! Era esta. Pulsa «Nueva tarjeta».`; }
+  parar(); $("ver").disabled = $("go").disabled = true; actual = null;
+}
+$("nueva").addEventListener("click", nueva);
+$("go").addEventListener("click", () => {
+  tapar(); enJuego = true; fin = performance.now() + +$("seg").value * 1000; tic();
+  $("go").disabled = true; $("pista").textContent = "¡A dibujar! Sin hablar ni escribir letras ni números.";
+});
+$("nadie").addEventListener("click", () => {
+  if (actual) { mostrar(); $("pista").textContent = "Era esta. Pulsa «Nueva tarjeta» para seguir."; }
+  parar(); actual = null; $("ver").disabled = $("go").disabled = $("nadie").disabled = true;
+});
+/* Ver solo mientras se mantiene pulsado (ratón, dedo o teclado). */
+const ver = $("ver");
+const on = e => { if (ver.disabled) return; e.preventDefault(); ver.classList.add("pulsado"); mostrar(); };
+const off = () => { ver.classList.remove("pulsado"); if (actual) tapar(); };
+ver.addEventListener("pointerdown", on); ["pointerup", "pointerleave", "pointercancel"].forEach(t => ver.addEventListener(t, off));
+ver.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") on(e); });
+ver.addEventListener("keyup", off);
+ver.addEventListener("contextmenu", e => e.preventDefault());
+$("seg").addEventListener("change", () => { if (!enJuego) verReloj(+$("seg").value); });
+$("reiniciar").addEventListener("click", () => { parar(); eq.forEach(e => e.p = 0); guardar("pictionary-eq", eq); pintarEq(); actual = null; barajarMazo(); $("ic").textContent = "🎨"; $("cat").textContent = "¿Preparados?"; tapar(); $("pista").textContent = "Sale un dibujante de cada equipo. Pulsa «Nueva tarjeta»."; $("ver").disabled = $("go").disabled = $("nadie").disabled = true; });
+$("mazos").innerHTML = Object.entries(MAZOS).map(([k, v]) => `<button type="button" data-m="${k}">${v.n}</button>`).join("");
+document.querySelectorAll("#mazos button").forEach(b => b.addEventListener("click", () => { mazo = b.dataset.m; marcar(); barajarMazo(); actual = null; tapar(); $("ver").disabled = $("go").disabled = $("nadie").disabled = true; }));
+function marcar() {
+  document.querySelectorAll("#mazos button").forEach(b => b.classList.toggle("on", b.dataset.m === mazo));
+  $("impr").innerHTML = MAZOS[mazo].l.map(([c, w]) => `<div><span>${CAT[c][0]} ${w}<small>${CAT[c][1]} · Pictionary navideño</small></span></div>`).join("");
+}
+marcar(); barajarMazo(); pintarEq(); verReloj(+$("seg").value);
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});</script>
+</body>
+</html>

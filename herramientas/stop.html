@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:image" content="https://navidad-nervion.vercel.app/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="herr.css">
+<title>¡Stop! navideño · Juegos de Navidad</title>
+<style>
+main{display:grid;gap:18px;align-content:start}
+.modos{display:flex;flex-wrap:wrap;gap:8px}
+.modos button{border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:var(--papel);border-radius:999px;padding:8px 16px;font-weight:800}
+.modos button.on{background:var(--oro);color:var(--abeto);border-color:var(--oro)}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cats span{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font-family:var(--f-titulo);font-weight:700;font-size:clamp(1rem,2.2vw,1.4rem)}
+.escena{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:stretch}
+@media (max-width:900px){.escena{grid-template-columns:minmax(0,1fr)}}
+.letra{min-height:min(56vh,440px);display:grid;place-items:center;text-align:center;background:var(--papel);color:var(--abeto);border-radius:32px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.4);border:10px solid #fff;outline:3px dashed var(--oro);outline-offset:-22px}
+.letra .l{font-family:var(--f-titulo);font-weight:700;font-size:clamp(8rem,26vw,17rem);line-height:.9}
+.letra .l.gira{color:var(--suave)}
+.letra .l.sale{animation:sale .45s cubic-bezier(.3,1.6,.5,1);color:var(--rojo)}
+@keyframes sale{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.letra .t{font-size:clamp(1.1rem,2.4vw,1.6rem);color:var(--suave);font-weight:700;max-width:28ch;margin:0 auto}
+.letra.stop{background:var(--rojo);color:#fff;border-color:#ffd6d8}
+.letra.stop .l,.letra.stop .t{color:#fff}
+.lado{display:grid;gap:14px;align-content:start}
+.reloj{font-family:var(--f-titulo);font-weight:700;font-size:clamp(3.4rem,8vw,5.5rem);text-align:center;line-height:1;font-variant-numeric:tabular-nums;color:var(--abeto)}
+.reloj.poco{color:var(--rojo);animation:lat .5s infinite}
+@keyframes lat{50%{transform:scale(1.07)}}
+.lado .boton{width:100%;font-size:1.3rem;padding:16px}
+.usadas{display:flex;flex-wrap:wrap;gap:6px}
+.usadas b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#f1e5cd;font-family:var(--f-titulo);color:var(--tinta)}
+.cfg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-weight:800}
+.cfg select{padding:6px 10px;border-radius:10px;border:0;font-weight:800}
+.reglas{font-size:1rem}
+.reglas h2{font-family:var(--f-titulo);margin:0 0 6px;color:var(--abeto);font-size:1.3rem}
+.reglas ul{margin:0;padding-left:20px}
+/* Modo iPad */
+.mi{display:grid;gap:14px}
+.mi-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mi-top label{font-weight:800;display:flex;align-items:center;gap:8px}
+.mi-top input{width:72px;height:72px;text-align:center;font-family:var(--f-titulo);font-size:2.6rem;font-weight:700;border-radius:16px;border:3px solid var(--oro);text-transform:uppercase;color:var(--rojo)}
+.mi-top .reloj{font-size:3rem;color:var(--papel);min-width:3.2ch}
+.mi-top .reloj.poco{color:#ff9a9e}
+.tabla{display:grid;gap:10px}
+.fila-c{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:8px 10px;color:var(--tinta)}
+.fila-c b{font-family:var(--f-titulo)}
+.fila-c input{width:100%;min-width:0;font-size:1.2rem;padding:10px;border-radius:10px;border:2px solid #e6d6b8}
+.fila-c input:disabled{background:#f7f1e4;color:var(--tinta)}
+.pts{display:flex;gap:4px}
+.pts button{border:0;border-radius:10px;padding:8px 10px;font-weight:800;background:#f1e5cd;color:var(--tinta);min-width:42px}
+.pts button.on{background:var(--abeto);color:#fff}
+@media (max-width:560px){.fila-c{grid-template-columns:minmax(0,1fr)}.pts{justify-content:flex-end}}
+.total{font-family:var(--f-titulo);font-size:1.4rem;text-align:right;color:var(--abeto)}
+.hist{width:100%;border-collapse:collapse;font-size:.95rem}
+.hist th,.hist td{padding:6px 8px;border-bottom:1px solid #eadfc8;text-align:left;overflow-wrap:anywhere}
+.oculto{display:none!important}
+</style>
+</head>
+<body data-titulo="¡Stop! navideño">
+<main>
+  <div class="modos" role="group" aria-label="Modo">
+    <button type="button" data-modo="proy">📽 Para el proyector</button>
+    <button type="button" data-modo="ipad">📱 Mi tabla en el iPad</button>
+  </div>
+
+  <section id="m-proy">
+    <div class="cats" id="cats" style="margin-bottom:16px"></div>
+    <div class="escena">
+      <div class="letra" id="letra" aria-live="polite"><div><div class="l" id="l">?</div><div class="t" id="t">Pulsa «Abecedario» y que alguien grite «¡Stop!».</div></div></div>
+      <div class="lado">
+        <div class="panel">
+          <div class="reloj" id="reloj">1:00</div>
+          <div style="display:grid;gap:10px;margin-top:12px">
+            <button class="boton" type="button" id="abc">🔤 Abecedario</button>
+            <button class="boton oro oculto" type="button" id="stop">✋ ¡Stop!</button>
+            <button class="boton claro oculto" type="button" id="parar" style="color:var(--abeto);background:#f1e5cd">⏹ Parar el reloj</button>
+          </div>
+        </div>
+        <div class="panel">
+          <b>Letras que ya han salido</b>
+          <div class="usadas" id="usadas" style="margin-top:8px"><small>Ninguna todavía.</small></div>
+        </div>
+        <div class="cfg">
+          <label>Tiempo <select id="seg"><option value="60" selected>1 minuto</option><option value="90">1 min y medio</option><option value="120">2 minutos</option></select></label>
+          <button class="boton claro" type="button" id="reiniciar">↺ Empezar de nuevo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="m-ipad" class="mi oculto">
+    <div class="panel mi">
+      <div class="mi-top" style="background:var(--abeto);color:var(--papel);border-radius:18px;padding:12px 14px">
+        <label>Letra <input id="mi-l" maxlength="1" autocomplete="off" aria-label="Letra de la ronda"></label>
+        <button class="boton" type="button" id="mi-go">▶ Empezar</button>
+        <span class="reloj" id="mi-reloj">1:00</span>
+      </div>
+      <p style="margin:0">Escribe la letra que ha salido en el proyector y pulsa «Empezar». Cuando acabe el minuto, la tabla se bloquea. Al corregir en voz alta, marca los puntos de cada casilla.</p>
+      <div class="tabla" id="mi-tabla"></div>
+      <div class="total" id="mi-total"></div>
+      <div class="fila"><button class="boton verde" type="button" id="mi-guardar">✓ Guardar ronda</button><button class="boton claro" type="button" id="mi-borrar" style="color:var(--abeto);background:#f1e5cd">↺ Borrar todo</button></div>
+      <div id="mi-hist"></div>
+    </div>
+  </section>
+
+  <div class="panel reglas">
+    <h2>Puntos</h2>
+    <ul>
+      <li><b>10 puntos</b> si tu respuesta no la ha puesto nadie más.</li>
+      <li><b>5 puntos</b> si alguien más ha puesto la misma.</li>
+      <li><b>0 puntos</b> si la casilla está vacía o no vale.</li>
+    </ul>
+  </div>
+</main>
+<script src="comun.js"></script>
+<script>
+const CATS = ["Personaje", "Comida o dulce", "Canción", "Regalo", "Adorno"];
+/* Sin K, Ñ, W, X, Y ni Z: con ellas casi no hay palabras navideñas. */
+const LETRAS = "ABCDEFGHIJLMNOPQRSTUV".split("");
+const $ = id => document.getElementById(id);
+let usadas = leer("stop-usadas", []), girando = null, idx = 0, fin = 0, raf = 0;
+
+$("cats").innerHTML = CATS.map(c => `<span>${c}</span>`).join("");
+function pintarUsadas() { $("usadas").innerHTML = usadas.length ? usadas.map(l => `<b>${l}</b>`).join("") : "<small>Ninguna todavía.</small>"; }
+function libres() { const q = LETRAS.filter(l => !usadas.includes(l)); return q.length ? q : LETRAS; }
+function verReloj(el, s, poco) { s = Math.max(0, Math.ceil(s)); el.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); el.classList.toggle("poco", poco && s <= 10); }
+
+$("abc").addEventListener("click", () => {
+  const q = libres(); idx = 0;
+  $("letra").classList.remove("stop");
+  $("t").textContent = "Abecedario en silencio… ¡grita «Stop» cuando quieras!";
+  $("l").className = "l gira";
+  $("abc").classList.add("oculto"); $("stop").classList.remove("oculto");
+  clearInterval(girando);
+  girando = setInterval(() => { $("l").textContent = q[idx % q.length]; idx++; }, 260);
+});
+$("stop").addEventListener("click", () => {
+  clearInterval(girando); girando = null;
+  const q = libres(); const l = q[(idx - 1 + q.length) % q.length] || q[0];
+  $("l").textContent = l; $("l").className = "l sale"; campanita();
+  if (!usadas.includes(l)) usadas.push(l); guardar("stop-usadas", usadas); pintarUsadas();
+  $("t").textContent = "¡A escribir! Una palabra por categoría que empiece por " + l + ".";
+  $("stop").classList.add("oculto"); $("parar").classList.remove("oculto");
+  fin = performance.now() + +$("seg").value * 1000; tic();
+});
+function tic() {
+  const r = (fin - performance.now()) / 1000; verReloj($("reloj"), r, true);
+  if (r <= 0) { acabar(true); return; }
+  raf = requestAnimationFrame(tic);
+}
+function acabar(sonar) {
+  cancelAnimationFrame(raf);
+  $("parar").classList.add("oculto"); $("abc").classList.remove("oculto");
+  if (sonar) { pitido(3); $("letra").classList.add("stop"); $("t").textContent = "¡STOP! Lápices arriba. Corregimos en voz alta."; }
+  verReloj($("reloj"), +$("seg").value, false);
+}
+$("parar").addEventListener("click", () => acabar(false));
+$("seg").addEventListener("change", () => verReloj($("reloj"), +$("seg").value, false));
+$("reiniciar").addEventListener("click", () => {
+  clearInterval(girando); cancelAnimationFrame(raf); usadas = []; guardar("stop-usadas", usadas); pintarUsadas();
+  $("letra").classList.remove("stop"); $("l").textContent = "?"; $("l").className = "l";
+  $("t").textContent = "Pulsa «Abecedario» y que alguien grite «¡Stop!».";
+  $("abc").classList.remove("oculto"); $("stop").classList.add("oculto"); $("parar").classList.add("oculto");
+  verReloj($("reloj"), +$("seg").value, false);
+});
+document.addEventListener("keydown", e => {
+  if (modo !== "proy" || e.target.tagName === "INPUT") return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); (girando ? $("stop") : $("abc").classList.contains("oculto") ? null : $("abc"))?.click(); }
+});
+pintarUsadas();
+
+/* ---------- Modo iPad: la tabla de cada alumno ---------- */
+let mi = leer("stop-mi", { rondas: [] }), miFin = 0, miRaf = 0, miPts = CATS.map(() => null);
+function pintarTabla(bloq) {
+  $("mi-tabla").innerHTML = CATS.map((c, i) => `<div class="fila-c"><b>${c}</b><input id="mi-c${i}" autocomplete="off" autocapitalize="sentences" ${bloq ? "disabled" : ""}><div class="pts" data-i="${i}">${[0, 5, 10].map(p => `<button type="button" data-p="${p}">${p}</button>`).join("")}</div></div>`).join("");
+  document.querySelectorAll(".pts button").forEach(b => b.addEventListener("click", () => {
+    const i = +b.parentNode.dataset.i; miPts[i] = +b.dataset.p;
+    b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); total();
+  }));
+  total();
+}
+function total() { const s = miPts.reduce((a, b) => a + (b || 0), 0), t = mi.rondas.reduce((a, r) => a + r.pts, 0); $("mi-total").textContent = `Esta ronda: ${s} · Total: ${t + s}`; }
+function pintarHist() {
+  $("mi-hist").innerHTML = mi.rondas.length ? `<table class="hist"><tr><th>Letra</th><th>Respuestas</th><th>Puntos</th></tr>${mi.rondas.map(r => `<tr><td><b>${r.l}</b></td><td>${r.r.filter(Boolean).join(" · ") || "—"}</td><td>${r.pts}</td></tr>`).join("")}</table>` : "";
+}
+$("mi-go").addEventListener("click", () => {
+  const l = $("mi-l").value.trim().toUpperCase();
+  if (!l) { $("mi-l").focus(); return; }
+  miPts = CATS.map(() => null); pintarTabla(false); $("mi-c0").focus();
+  miFin = performance.now() + 60000; cancelAnimationFrame(miRaf);
+  (function t() { const r = (miFin - performance.now()) / 1000; verReloj($("mi-reloj"), r, true); if (r <= 0) { pitido(2); document.querySelectorAll(".fila-c input").forEach(x => x.disabled = true); return; } miRaf = requestAnimationFrame(t); })();
+});
+$("mi-guardar").addEventListener("click", () => {
+  const r = CATS.map((_, i) => $("mi-c" + i).value.trim());
+  if (!r.some(Boolean) && miPts.every(p => p == null)) return;
+  cancelAnimationFrame(miRaf);
+  mi.rondas.push({ l: $("mi-l").value.trim().toUpperCase() || "?", r, pts: miPts.reduce((a, b) => a + (b || 0), 0) });
+  guardar("stop-mi", mi); miPts = CATS.map(() => null); $("mi-l").value = ""; verReloj($("mi-reloj"), 60, false);
+  pintarTabla(true); pintarHist();
+});
+$("mi-borrar").addEventListener("click", () => { if (!mi.rondas.length || confirmarBorrado()) { mi = { rondas: [] }; guardar("stop-mi", mi); pintarHist(); pintarTabla(true); } });
+let pendiente = false;
+function confirmarBorrado() { if (pendiente) { pendiente = false; $("mi-borrar").textContent = "↺ Borrar todo"; return true; } pendiente = true; $("mi-borrar").textContent = "¿Seguro? Pulsa otra vez"; setTimeout(() => { pendiente = false; $("mi-borrar").textContent = "↺ Borrar todo"; }, 3000); return false; }
+pintarTabla(true); pintarHist();
+
+/* ---------- Modo ---------- */
+let modo = new URLSearchParams(location.search).get("modo") === "ipad" ? "ipad" : "proy";
+function ponerModo(m) { modo = m; document.querySelectorAll(".modos button").forEach(b => b.classList.toggle("on", b.dataset.modo === m)); $("m-proy").classList.toggle("oculto", m !== "proy"); $("m-ipad").classList.toggle("oculto", m !== "ipad"); }
+document.querySelectorAll(".modos button").forEach(b => b.addEventListener("click", () => ponerModo(b.dataset.modo)));
+ponerModo(modo);
+</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js", { scope: "../" }).catch(() => {});</script>
+</body>
+</html>
